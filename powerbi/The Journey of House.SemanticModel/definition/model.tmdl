@@ -1,0 +1,19 @@
+model Model
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table dim_year
+ref table dim_style
+ref table dim_brand
+ref table dim_artist
+ref table fact_style_year
+ref table fact_style_country
+ref table fact_vinyl
+ref table fact_vinyl_labels
+ref table fact_brand_titles
+ref table fact_artist_brand
+ref table fact_brand_links
+ref table fact_brand_pairs
+ref table fact_artist_moves

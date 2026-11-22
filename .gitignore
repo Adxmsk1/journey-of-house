@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.duckdb
+*.duckdb.wal
+
+# every api response is cached here so re-runs don't hit discogs again
+data/raw/cache/
+
+# power bi local settings
+**/.pbi/localSettings.json
+
+# local working files: the VM preview tooling and draft screenshots (final ones are in output/powerbi_exports)
+output/_vmraw/
+output/previews/

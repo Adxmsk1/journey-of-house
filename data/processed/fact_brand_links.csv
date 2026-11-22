@@ -1,0 +1,201 @@
+brand,other_brand,other_code,shared_artists
+CircoLoco,Crosstown Rebels,CRR,4
+CircoLoco,Defected,DFT,7
+CircoLoco,Dirtybird,DRB,2
+CircoLoco,Glitterbox,GBX,1
+CircoLoco,Hot Creations,HOT,4
+CircoLoco,Innervisions,INV,2
+CircoLoco,Keinemusik,KMK,2
+CircoLoco,Knee Deep In Sound,KDS,2
+CircoLoco,PIV,PIV,3
+CircoLoco,Repopulate Mars,RPM,2
+CircoLoco,Solid Grooves,SGR,6
+CircoLoco,elrow Music,ELR,1
+Crosstown Rebels,CircoLoco,CLC,4
+Crosstown Rebels,Cuttin' Headz,CTH,8
+Crosstown Rebels,Defected,DFT,33
+Crosstown Rebels,Dirtybird,DRB,15
+Crosstown Rebels,Glitterbox,GBX,6
+Crosstown Rebels,Hot Creations,HOT,30
+Crosstown Rebels,Innervisions,INV,7
+Crosstown Rebels,Keinemusik,KMK,3
+Crosstown Rebels,Knee Deep In Sound,KDS,17
+Crosstown Rebels,MoBlack,MBK,1
+Crosstown Rebels,PIV,PIV,2
+Crosstown Rebels,Repopulate Mars,RPM,3
+Crosstown Rebels,Solid Grooves,SGR,8
+Crosstown Rebels,Toolroom,TLR,18
+Crosstown Rebels,elrow Music,ELR,4
+Cuttin' Headz,Crosstown Rebels,CRR,8
+Cuttin' Headz,Defected,DFT,9
+Cuttin' Headz,Dirtybird,DRB,1
+Cuttin' Headz,Hot Creations,HOT,7
+Cuttin' Headz,Keinemusik,KMK,1
+Cuttin' Headz,Knee Deep In Sound,KDS,3
+Cuttin' Headz,MoBlack,MBK,1
+Cuttin' Headz,PIV,PIV,1
+Cuttin' Headz,Repopulate Mars,RPM,1
+Cuttin' Headz,Solid Grooves,SGR,1
+Cuttin' Headz,Toolroom,TLR,2
+Cuttin' Headz,elrow Music,ELR,1
+Defected,CircoLoco,CLC,7
+Defected,Crosstown Rebels,CRR,33
+Defected,Cuttin' Headz,CTH,9
+Defected,Dirtybird,DRB,18
+Defected,Glitterbox,GBX,44
+Defected,Hot Creations,HOT,34
+Defected,Innervisions,INV,8
+Defected,Keinemusik,KMK,5
+Defected,Knee Deep In Sound,KDS,24
+Defected,MoBlack,MBK,8
+Defected,PIV,PIV,6
+Defected,Repopulate Mars,RPM,21
+Defected,Solid Grooves,SGR,8
+Defected,Toolroom,TLR,83
+Defected,elrow Music,ELR,11
+Defected,neXup,NXP,1
+Dirtybird,CircoLoco,CLC,2
+Dirtybird,Crosstown Rebels,CRR,15
+Dirtybird,Cuttin' Headz,CTH,1
+Dirtybird,Defected,DFT,18
+Dirtybird,Glitterbox,GBX,3
+Dirtybird,Hot Creations,HOT,16
+Dirtybird,Innervisions,INV,1
+Dirtybird,Knee Deep In Sound,KDS,2
+Dirtybird,Repopulate Mars,RPM,11
+Dirtybird,Solid Grooves,SGR,2
+Dirtybird,Toolroom,TLR,25
+Dirtybird,elrow Music,ELR,3
+Glitterbox,CircoLoco,CLC,1
+Glitterbox,Crosstown Rebels,CRR,6
+Glitterbox,Defected,DFT,44
+Glitterbox,Dirtybird,DRB,3
+Glitterbox,Hot Creations,HOT,3
+Glitterbox,Keinemusik,KMK,1
+Glitterbox,Knee Deep In Sound,KDS,1
+Glitterbox,Toolroom,TLR,8
+Glitterbox,elrow Music,ELR,1
+Hot Creations,CircoLoco,CLC,4
+Hot Creations,Crosstown Rebels,CRR,30
+Hot Creations,Cuttin' Headz,CTH,7
+Hot Creations,Defected,DFT,34
+Hot Creations,Dirtybird,DRB,16
+Hot Creations,Glitterbox,GBX,3
+Hot Creations,Innervisions,INV,1
+Hot Creations,Keinemusik,KMK,1
+Hot Creations,Knee Deep In Sound,KDS,23
+Hot Creations,MoBlack,MBK,1
+Hot Creations,PIV,PIV,11
+Hot Creations,Repopulate Mars,RPM,34
+Hot Creations,Solid Grooves,SGR,31
+Hot Creations,Toolroom,TLR,37
+Hot Creations,elrow Music,ELR,21
+Hot Creations,neXup,NXP,1
+Innervisions,CircoLoco,CLC,2
+Innervisions,Crosstown Rebels,CRR,7
+Innervisions,Defected,DFT,8
+Innervisions,Dirtybird,DRB,1
+Innervisions,Hot Creations,HOT,1
+Innervisions,Keinemusik,KMK,1
+Innervisions,Knee Deep In Sound,KDS,1
+Innervisions,MoBlack,MBK,3
+Innervisions,Toolroom,TLR,2
+Keinemusik,CircoLoco,CLC,2
+Keinemusik,Crosstown Rebels,CRR,3
+Keinemusik,Cuttin' Headz,CTH,1
+Keinemusik,Defected,DFT,5
+Keinemusik,Glitterbox,GBX,1
+Keinemusik,Hot Creations,HOT,1
+Keinemusik,Innervisions,INV,1
+Keinemusik,MoBlack,MBK,1
+Knee Deep In Sound,CircoLoco,CLC,2
+Knee Deep In Sound,Crosstown Rebels,CRR,17
+Knee Deep In Sound,Cuttin' Headz,CTH,3
+Knee Deep In Sound,Defected,DFT,24
+Knee Deep In Sound,Dirtybird,DRB,2
+Knee Deep In Sound,Glitterbox,GBX,1
+Knee Deep In Sound,Hot Creations,HOT,23
+Knee Deep In Sound,Innervisions,INV,1
+Knee Deep In Sound,MoBlack,MBK,1
+Knee Deep In Sound,PIV,PIV,6
+Knee Deep In Sound,Repopulate Mars,RPM,10
+Knee Deep In Sound,Solid Grooves,SGR,12
+Knee Deep In Sound,Toolroom,TLR,30
+Knee Deep In Sound,elrow Music,ELR,5
+Knee Deep In Sound,neXup,NXP,1
+MoBlack,Crosstown Rebels,CRR,1
+MoBlack,Cuttin' Headz,CTH,1
+MoBlack,Defected,DFT,8
+MoBlack,Hot Creations,HOT,1
+MoBlack,Innervisions,INV,3
+MoBlack,Keinemusik,KMK,1
+MoBlack,Knee Deep In Sound,KDS,1
+MoBlack,Repopulate Mars,RPM,1
+MoBlack,Toolroom,TLR,2
+PIV,CircoLoco,CLC,3
+PIV,Crosstown Rebels,CRR,2
+PIV,Cuttin' Headz,CTH,1
+PIV,Defected,DFT,6
+PIV,Hot Creations,HOT,11
+PIV,Knee Deep In Sound,KDS,6
+PIV,Repopulate Mars,RPM,2
+PIV,Solid Grooves,SGR,11
+PIV,Toolroom,TLR,5
+PIV,elrow Music,ELR,2
+PIV,neXup,NXP,2
+Repopulate Mars,CircoLoco,CLC,2
+Repopulate Mars,Crosstown Rebels,CRR,3
+Repopulate Mars,Cuttin' Headz,CTH,1
+Repopulate Mars,Defected,DFT,21
+Repopulate Mars,Dirtybird,DRB,11
+Repopulate Mars,Hot Creations,HOT,34
+Repopulate Mars,Knee Deep In Sound,KDS,10
+Repopulate Mars,MoBlack,MBK,1
+Repopulate Mars,PIV,PIV,2
+Repopulate Mars,Solid Grooves,SGR,18
+Repopulate Mars,Toolroom,TLR,44
+Repopulate Mars,elrow Music,ELR,15
+Repopulate Mars,neXup,NXP,1
+Solid Grooves,CircoLoco,CLC,6
+Solid Grooves,Crosstown Rebels,CRR,8
+Solid Grooves,Cuttin' Headz,CTH,1
+Solid Grooves,Defected,DFT,8
+Solid Grooves,Dirtybird,DRB,2
+Solid Grooves,Hot Creations,HOT,31
+Solid Grooves,Knee Deep In Sound,KDS,12
+Solid Grooves,PIV,PIV,11
+Solid Grooves,Repopulate Mars,RPM,18
+Solid Grooves,Toolroom,TLR,11
+Solid Grooves,elrow Music,ELR,11
+Solid Grooves,neXup,NXP,3
+Toolroom,Crosstown Rebels,CRR,18
+Toolroom,Cuttin' Headz,CTH,2
+Toolroom,Defected,DFT,83
+Toolroom,Dirtybird,DRB,25
+Toolroom,Glitterbox,GBX,8
+Toolroom,Hot Creations,HOT,37
+Toolroom,Innervisions,INV,2
+Toolroom,Knee Deep In Sound,KDS,30
+Toolroom,MoBlack,MBK,2
+Toolroom,PIV,PIV,5
+Toolroom,Repopulate Mars,RPM,44
+Toolroom,Solid Grooves,SGR,11
+Toolroom,elrow Music,ELR,24
+elrow Music,CircoLoco,CLC,1
+elrow Music,Crosstown Rebels,CRR,4
+elrow Music,Cuttin' Headz,CTH,1
+elrow Music,Defected,DFT,11
+elrow Music,Dirtybird,DRB,3
+elrow Music,Glitterbox,GBX,1
+elrow Music,Hot Creations,HOT,21
+elrow Music,Knee Deep In Sound,KDS,5
+elrow Music,PIV,PIV,2
+elrow Music,Repopulate Mars,RPM,15
+elrow Music,Solid Grooves,SGR,11
+elrow Music,Toolroom,TLR,24
+neXup,Defected,DFT,1
+neXup,Hot Creations,HOT,1
+neXup,Knee Deep In Sound,KDS,1
+neXup,PIV,PIV,2
+neXup,Repopulate Mars,RPM,1
+neXup,Solid Grooves,SGR,3

@@ -1,0 +1,112 @@
+table fact_vinyl
+	lineageTag: 1361507e-02c9-47e7-be62-2944458d69fe
+
+	measure 'Vinyl Records' = COUNTROWS(fact_vinyl)
+		formatString: #,0
+		lineageTag: 8fc08da4-9302-4a36-9ffb-41be9a1c5ba3
+
+	column release_id
+		dataType: int64
+		lineageTag: ab37d82c-e7dc-454f-b2b5-2f0b48a9d3cc
+		summarizeBy: none
+		sourceColumn: release_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		lineageTag: 73ce4f8b-c36e-463c-99d8-5f15f2e5cf2a
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: ab1e8fc1-a527-4d2c-acbf-5eda5018a1bd
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: eacaced8-ca8b-4933-9f5d-642df1988282
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column artist_credit
+		dataType: string
+		lineageTag: 50fc7191-1cdf-4662-b3c4-7ed1e030e4bc
+		summarizeBy: none
+		sourceColumn: artist_credit
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 9706ada2-8dd3-45ad-a289-fcfa31c0fafe
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column have
+		dataType: int64
+		lineageTag: 5476a0c8-e4e1-43af-8ec9-930092439ef6
+		summarizeBy: sum
+		sourceColumn: have
+
+		annotation SummarizationSetBy = Automatic
+
+	column want
+		dataType: int64
+		lineageTag: 4886c42f-262a-416c-a3b9-49e3eb2ef903
+		summarizeBy: sum
+		sourceColumn: want
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_reissue
+		dataType: boolean
+		lineageTag: b8b450c6-6bda-4b46-b17e-31b2e0329a2b
+		summarizeBy: none
+		sourceColumn: is_reissue
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_white_label
+		dataType: boolean
+		lineageTag: 984c0069-ad12-4727-b810-74f6176bc047
+		summarizeBy: none
+		sourceColumn: is_white_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_album
+		dataType: boolean
+		lineageTag: 0ff7e56c-d93f-4891-b4d3-0862aba7da53
+		summarizeBy: none
+		sourceColumn: is_album
+
+		annotation SummarizationSetBy = Automatic
+
+	column main_style
+		dataType: string
+		lineageTag: 5d588769-555f-4ebf-b10a-311b2b919caa
+		summarizeBy: none
+		sourceColumn: main_style
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_vinyl = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Projects\journey-of-house\data\processed\fact_vinyl.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"release_id", Int64.Type}, {"year", Int64.Type}, {"label", type text}, {"country", type text}, {"artist_credit", type text}, {"title", type text}, {"have", Int64.Type}, {"want", Int64.Type}, {"is_reissue", type logical}, {"is_white_label", type logical}, {"is_album", type logical}, {"main_style", type text}})
+				in
+				    #"Changed Type"

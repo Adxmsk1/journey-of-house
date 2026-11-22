@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "The Journey of House"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "873a82f2-464c-4c88-8511-21dbe9a287b2"
+  }
+}

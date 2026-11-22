@@ -1,0 +1,36 @@
+table dim_year
+	lineageTag: 01ada19c-5f44-4ebc-b92f-996c039aa9ac
+
+	column year
+		dataType: int64
+		lineageTag: e6ea311d-4ddd-46dd-9b43-7a8431b038db
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column era
+		dataType: string
+		lineageTag: 2b58f099-9786-430a-a51d-adda8c61f9b5
+		summarizeBy: none
+		sourceColumn: era
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_partial
+		dataType: boolean
+		lineageTag: d53205fb-1362-468a-85cf-826ac3b9e683
+		summarizeBy: none
+		sourceColumn: is_partial
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_year = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Projects\journey-of-house\data\processed\dim_year.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"year", Int64.Type}, {"era", type text}, {"is_partial", type logical}})
+				in
+				    #"Changed Type"

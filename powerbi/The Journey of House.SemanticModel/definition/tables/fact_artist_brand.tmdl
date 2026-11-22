@@ -1,0 +1,52 @@
+table fact_artist_brand
+	lineageTag: 9c0449dd-dd30-472a-a4a8-68b63ebcd22d
+
+	column artist
+		dataType: string
+		lineageTag: 41203db5-b2cc-4abd-9d25-6d2fac3a3ae1
+		summarizeBy: none
+		sourceColumn: artist
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: b808ff64-6fc3-4fa1-a423-06e205e36d02
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_year
+		dataType: int64
+		lineageTag: 73732f97-136f-47f7-a458-b2b734615670
+		summarizeBy: sum
+		sourceColumn: first_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_year
+		dataType: int64
+		lineageTag: e548c8ec-0810-44a3-ada0-566ce1e4ce43
+		summarizeBy: sum
+		sourceColumn: last_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column titles
+		dataType: int64
+		lineageTag: 0d610bc4-1a66-4df3-aff3-9e9fc0aff74c
+		summarizeBy: sum
+		sourceColumn: titles
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_artist_brand = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Projects\journey-of-house\data\processed\fact_artist_brand.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"artist", type text}, {"brand", type text}, {"first_year", Int64.Type}, {"last_year", Int64.Type}, {"titles", Int64.Type}})
+				in
+				    #"Changed Type"

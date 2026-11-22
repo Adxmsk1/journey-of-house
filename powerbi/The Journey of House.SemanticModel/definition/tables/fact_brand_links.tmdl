@@ -1,0 +1,45 @@
+table fact_brand_links
+	lineageTag: ff2601ae-73ff-4988-9d76-79792f4eaf2f
+
+	column brand
+		dataType: string
+		lineageTag: 77fa3e05-b248-420a-b7ca-2db13c35332c
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_brand
+		dataType: string
+		lineageTag: 6d771fa9-3b21-439f-8aef-8f52e74956f9
+		summarizeBy: none
+		sourceColumn: other_brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_code
+		dataType: string
+		lineageTag: 7016924c-1a15-4cbf-86a3-9863d6d7a01d
+		summarizeBy: none
+		sourceColumn: other_code
+		sortByColumn: other_brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column shared_artists
+		dataType: int64
+		lineageTag: e0e5e28c-7a54-47f0-bfab-2dceaf52e10b
+		summarizeBy: sum
+		sourceColumn: shared_artists
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_brand_links = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Projects\journey-of-house\data\processed\fact_brand_links.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"brand", type text}, {"other_brand", type text}, {"other_code", type text}, {"shared_artists", Int64.Type}})
+				in
+				    #"Changed Type"

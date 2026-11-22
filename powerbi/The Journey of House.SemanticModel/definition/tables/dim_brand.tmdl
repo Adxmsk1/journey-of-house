@@ -1,0 +1,68 @@
+table dim_brand
+	lineageTag: 8fb644d6-1039-45c2-85b0-330b2a9f3019
+
+	column brand
+		dataType: string
+		lineageTag: 782f24e0-f9f6-4d5a-b05e-5cbe61c23d88
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column code
+		dataType: string
+		lineageTag: d7b5eaf4-12c1-4f5c-b623-7774da28ddb0
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = Automatic
+
+	column home
+		dataType: string
+		lineageTag: 4cb61569-1a2d-4eb8-8c67-5befaad204ed
+		summarizeBy: none
+		sourceColumn: home
+
+		annotation SummarizationSetBy = Automatic
+
+	column scene
+		dataType: string
+		lineageTag: 61bce646-f794-446b-9094-e50deaf75907
+		summarizeBy: none
+		sourceColumn: scene
+
+		annotation SummarizationSetBy = Automatic
+
+	column titles_since_2010
+		dataType: int64
+		lineageTag: 9203baf1-6ee4-4481-8d5a-0ba432262ae4
+		summarizeBy: sum
+		sourceColumn: titles_since_2010
+
+		annotation SummarizationSetBy = Automatic
+
+	column debut_artists
+		dataType: int64
+		lineageTag: 8588c8d1-18be-4651-a2e8-4f0238485611
+		summarizeBy: sum
+		sourceColumn: debut_artists
+
+		annotation SummarizationSetBy = Automatic
+
+	column debuts_went_on
+		dataType: int64
+		lineageTag: 004866f7-86a3-43d8-87b3-5785df95ef68
+		summarizeBy: sum
+		sourceColumn: debuts_went_on
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_brand = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Projects\journey-of-house\data\processed\dim_brand.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"brand", type text}, {"code", type text}, {"home", type text}, {"scene", type text}, {"titles_since_2010", Int64.Type}, {"debut_artists", Int64.Type}, {"debuts_went_on", Int64.Type}})
+				in
+				    #"Changed Type"

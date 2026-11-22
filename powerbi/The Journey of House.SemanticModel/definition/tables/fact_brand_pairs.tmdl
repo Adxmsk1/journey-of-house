@@ -1,0 +1,52 @@
+table fact_brand_pairs
+	lineageTag: 44ba6cee-1d23-4866-b0db-a451fa760186
+
+	column pair
+		dataType: string
+		lineageTag: 7270b911-7f9e-4825-939a-03ed7a60225d
+		summarizeBy: none
+		sourceColumn: pair
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_a
+		dataType: string
+		lineageTag: 08f6fd33-1867-4bf9-9ad5-6eb386dbae29
+		summarizeBy: none
+		sourceColumn: brand_a
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_b
+		dataType: string
+		lineageTag: 7e9b6ffd-2eb6-4481-99b1-645a3f9d37e6
+		summarizeBy: none
+		sourceColumn: brand_b
+
+		annotation SummarizationSetBy = Automatic
+
+	column shared_artists
+		dataType: int64
+		lineageTag: 67560b8e-1bf6-41b5-b06e-17c8edcceac3
+		summarizeBy: sum
+		sourceColumn: shared_artists
+
+		annotation SummarizationSetBy = Automatic
+
+	column pair_rank
+		dataType: int64
+		lineageTag: 2c01addc-46c5-4975-a017-e82deccfda71
+		summarizeBy: sum
+		sourceColumn: pair_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_brand_pairs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Projects\journey-of-house\data\processed\fact_brand_pairs.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"pair", type text}, {"brand_a", type text}, {"brand_b", type text}, {"shared_artists", Int64.Type}, {"pair_rank", Int64.Type}})
+				in
+				    #"Changed Type"

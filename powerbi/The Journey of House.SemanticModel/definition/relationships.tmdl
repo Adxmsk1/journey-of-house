@@ -1,0 +1,35 @@
+relationship 3ad77c49-ecaf-4de1-b395-1b263edbafd7
+	fromColumn: fact_style_year.year
+	toColumn: dim_year.year
+
+relationship c8ad0522-f073-419a-a738-39805ea8a526
+	fromColumn: fact_style_year.style_group
+	toColumn: dim_style.style_group
+
+relationship 1fc2a050-4c3d-4ea8-a519-f00171ec7ef5
+	fromColumn: fact_vinyl.year
+	toColumn: dim_year.year
+
+relationship b34a9b92-63e5-4fad-9a90-d3baef0af848
+	fromColumn: fact_brand_titles.year
+	toColumn: dim_year.year
+
+relationship ccf24009-1508-4033-b1ed-ea56b6af85ef
+	fromColumn: fact_brand_titles.brand
+	toColumn: dim_brand.brand
+
+relationship 0c74866a-19b9-452d-9882-eb184f2869fa
+	fromColumn: fact_artist_brand.brand
+	toColumn: dim_brand.brand
+
+relationship db6a9585-372f-4985-9d0b-cf1b3cab7e6e
+	fromColumn: fact_artist_brand.artist
+	toColumn: dim_artist.artist
+
+relationship 4dfad7ff-49bd-4cea-b140-1413dc02df2e
+	fromColumn: fact_brand_links.brand
+	toColumn: dim_brand.brand
+
+relationship 2b072fd9-d2dd-4d85-b4a7-f173f1afc971
+	fromColumn: fact_artist_moves.from_brand
+	toColumn: dim_brand.brand

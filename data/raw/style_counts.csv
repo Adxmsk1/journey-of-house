@@ -1,0 +1,805 @@
+kind,style,year,country,era,format,releases
+style_year,House,2010.0,,,All,44673
+style_year,House,2010.0,,,Vinyl,7003
+style_year,House,2011.0,,,All,46665
+style_year,House,2011.0,,,Vinyl,6671
+style_year,House,2012.0,,,All,48604
+style_year,House,2012.0,,,Vinyl,7157
+style_year,House,2013.0,,,All,48441
+style_year,House,2013.0,,,Vinyl,6833
+style_year,House,2014.0,,,All,45163
+style_year,House,2014.0,,,Vinyl,6382
+style_year,House,2015.0,,,All,44366
+style_year,House,2015.0,,,Vinyl,6391
+style_year,House,2016.0,,,All,42949
+style_year,House,2016.0,,,Vinyl,6775
+style_year,House,2017.0,,,All,41946
+style_year,House,2017.0,,,Vinyl,6690
+style_year,House,2018.0,,,All,40386
+style_year,House,2018.0,,,Vinyl,6379
+style_year,House,2019.0,,,All,38452
+style_year,House,2019.0,,,Vinyl,5829
+style_year,House,2020.0,,,All,40351
+style_year,House,2020.0,,,Vinyl,5227
+style_year,House,2021.0,,,All,37254
+style_year,House,2021.0,,,Vinyl,4993
+style_year,House,2022.0,,,All,33262
+style_year,House,2022.0,,,Vinyl,5011
+style_year,House,2023.0,,,All,34056
+style_year,House,2023.0,,,Vinyl,5303
+style_year,House,2024.0,,,All,33071
+style_year,House,2024.0,,,Vinyl,5135
+style_year,House,2025.0,,,All,32032
+style_year,House,2025.0,,,Vinyl,5411
+style_year,House,2026.0,,,All,20389
+style_year,House,2026.0,,,Vinyl,5136
+style_year,Deep House,2010.0,,,All,6490
+style_year,Deep House,2010.0,,,Vinyl,1785
+style_year,Deep House,2011.0,,,All,7770
+style_year,Deep House,2011.0,,,Vinyl,2114
+style_year,Deep House,2012.0,,,All,9559
+style_year,Deep House,2012.0,,,Vinyl,2670
+style_year,Deep House,2013.0,,,All,10660
+style_year,Deep House,2013.0,,,Vinyl,2752
+style_year,Deep House,2014.0,,,All,10643
+style_year,Deep House,2014.0,,,Vinyl,2576
+style_year,Deep House,2015.0,,,All,10414
+style_year,Deep House,2015.0,,,Vinyl,2529
+style_year,Deep House,2016.0,,,All,10501
+style_year,Deep House,2016.0,,,Vinyl,2797
+style_year,Deep House,2017.0,,,All,10117
+style_year,Deep House,2017.0,,,Vinyl,2812
+style_year,Deep House,2018.0,,,All,9203
+style_year,Deep House,2018.0,,,Vinyl,2729
+style_year,Deep House,2019.0,,,All,8451
+style_year,Deep House,2019.0,,,Vinyl,2385
+style_year,Deep House,2020.0,,,All,8282
+style_year,Deep House,2020.0,,,Vinyl,1933
+style_year,Deep House,2021.0,,,All,7925
+style_year,Deep House,2021.0,,,Vinyl,1863
+style_year,Deep House,2022.0,,,All,6592
+style_year,Deep House,2022.0,,,Vinyl,1546
+style_year,Deep House,2023.0,,,All,7037
+style_year,Deep House,2023.0,,,Vinyl,1680
+style_year,Deep House,2024.0,,,All,7886
+style_year,Deep House,2024.0,,,Vinyl,1631
+style_year,Deep House,2025.0,,,All,8450
+style_year,Deep House,2025.0,,,Vinyl,1636
+style_year,Deep House,2026.0,,,All,5709
+style_year,Deep House,2026.0,,,Vinyl,1631
+style_year,Tech House,2010.0,,,All,14047
+style_year,Tech House,2010.0,,,Vinyl,2835
+style_year,Tech House,2011.0,,,All,13272
+style_year,Tech House,2011.0,,,Vinyl,2344
+style_year,Tech House,2012.0,,,All,13086
+style_year,Tech House,2012.0,,,Vinyl,2443
+style_year,Tech House,2013.0,,,All,11490
+style_year,Tech House,2013.0,,,Vinyl,1893
+style_year,Tech House,2014.0,,,All,9654
+style_year,Tech House,2014.0,,,Vinyl,1486
+style_year,Tech House,2015.0,,,All,9287
+style_year,Tech House,2015.0,,,Vinyl,1613
+style_year,Tech House,2016.0,,,All,8786
+style_year,Tech House,2016.0,,,Vinyl,1545
+style_year,Tech House,2017.0,,,All,8695
+style_year,Tech House,2017.0,,,Vinyl,1396
+style_year,Tech House,2018.0,,,All,8205
+style_year,Tech House,2018.0,,,Vinyl,1361
+style_year,Tech House,2019.0,,,All,7436
+style_year,Tech House,2019.0,,,Vinyl,1343
+style_year,Tech House,2020.0,,,All,6987
+style_year,Tech House,2020.0,,,Vinyl,1098
+style_year,Tech House,2021.0,,,All,5957
+style_year,Tech House,2021.0,,,Vinyl,1005
+style_year,Tech House,2022.0,,,All,5941
+style_year,Tech House,2022.0,,,Vinyl,1103
+style_year,Tech House,2023.0,,,All,6366
+style_year,Tech House,2023.0,,,Vinyl,1184
+style_year,Tech House,2024.0,,,All,5880
+style_year,Tech House,2024.0,,,Vinyl,1200
+style_year,Tech House,2025.0,,,All,5574
+style_year,Tech House,2025.0,,,Vinyl,1250
+style_year,Tech House,2026.0,,,All,3297
+style_year,Tech House,2026.0,,,Vinyl,1344
+style_year,Minimal,2010.0,,,All,8647
+style_year,Minimal,2010.0,,,Vinyl,1794
+style_year,Minimal,2011.0,,,All,7186
+style_year,Minimal,2011.0,,,Vinyl,1383
+style_year,Minimal,2012.0,,,All,7055
+style_year,Minimal,2012.0,,,Vinyl,981
+style_year,Minimal,2013.0,,,All,6991
+style_year,Minimal,2013.0,,,Vinyl,1118
+style_year,Minimal,2014.0,,,All,6433
+style_year,Minimal,2014.0,,,Vinyl,1157
+style_year,Minimal,2015.0,,,All,6419
+style_year,Minimal,2015.0,,,Vinyl,1516
+style_year,Minimal,2016.0,,,All,6473
+style_year,Minimal,2016.0,,,Vinyl,1712
+style_year,Minimal,2017.0,,,All,6277
+style_year,Minimal,2017.0,,,Vinyl,1824
+style_year,Minimal,2018.0,,,All,6226
+style_year,Minimal,2018.0,,,Vinyl,1886
+style_year,Minimal,2019.0,,,All,5873
+style_year,Minimal,2019.0,,,Vinyl,1656
+style_year,Minimal,2020.0,,,All,6565
+style_year,Minimal,2020.0,,,Vinyl,1495
+style_year,Minimal,2021.0,,,All,5406
+style_year,Minimal,2021.0,,,Vinyl,1344
+style_year,Minimal,2022.0,,,All,4700
+style_year,Minimal,2022.0,,,Vinyl,1334
+style_year,Minimal,2023.0,,,All,4243
+style_year,Minimal,2023.0,,,Vinyl,1233
+style_year,Minimal,2024.0,,,All,4047
+style_year,Minimal,2024.0,,,Vinyl,1016
+style_year,Minimal,2025.0,,,All,3512
+style_year,Minimal,2025.0,,,Vinyl,1020
+style_year,Minimal,2026.0,,,All,2196
+style_year,Minimal,2026.0,,,Vinyl,924
+style_year,Progressive House,2010.0,,,All,8888
+style_year,Progressive House,2010.0,,,Vinyl,233
+style_year,Progressive House,2011.0,,,All,8945
+style_year,Progressive House,2011.0,,,Vinyl,214
+style_year,Progressive House,2012.0,,,All,8494
+style_year,Progressive House,2012.0,,,Vinyl,149
+style_year,Progressive House,2013.0,,,All,8532
+style_year,Progressive House,2013.0,,,Vinyl,78
+style_year,Progressive House,2014.0,,,All,8169
+style_year,Progressive House,2014.0,,,Vinyl,71
+style_year,Progressive House,2015.0,,,All,7211
+style_year,Progressive House,2015.0,,,Vinyl,72
+style_year,Progressive House,2016.0,,,All,5935
+style_year,Progressive House,2016.0,,,Vinyl,95
+style_year,Progressive House,2017.0,,,All,5967
+style_year,Progressive House,2017.0,,,Vinyl,63
+style_year,Progressive House,2018.0,,,All,6249
+style_year,Progressive House,2018.0,,,Vinyl,75
+style_year,Progressive House,2019.0,,,All,6563
+style_year,Progressive House,2019.0,,,Vinyl,139
+style_year,Progressive House,2020.0,,,All,7310
+style_year,Progressive House,2020.0,,,Vinyl,154
+style_year,Progressive House,2021.0,,,All,6613
+style_year,Progressive House,2021.0,,,Vinyl,182
+style_year,Progressive House,2022.0,,,All,5512
+style_year,Progressive House,2022.0,,,Vinyl,253
+style_year,Progressive House,2023.0,,,All,5754
+style_year,Progressive House,2023.0,,,Vinyl,366
+style_year,Progressive House,2024.0,,,All,5506
+style_year,Progressive House,2024.0,,,Vinyl,400
+style_year,Progressive House,2025.0,,,All,5494
+style_year,Progressive House,2025.0,,,Vinyl,444
+style_year,Progressive House,2026.0,,,All,3263
+style_year,Progressive House,2026.0,,,Vinyl,459
+style_year,Tribal House,2010.0,,,All,736
+style_year,Tribal House,2010.0,,,Vinyl,96
+style_year,Tribal House,2011.0,,,All,518
+style_year,Tribal House,2011.0,,,Vinyl,46
+style_year,Tribal House,2012.0,,,All,420
+style_year,Tribal House,2012.0,,,Vinyl,38
+style_year,Tribal House,2013.0,,,All,421
+style_year,Tribal House,2013.0,,,Vinyl,39
+style_year,Tribal House,2014.0,,,All,352
+style_year,Tribal House,2014.0,,,Vinyl,50
+style_year,Tribal House,2015.0,,,All,418
+style_year,Tribal House,2015.0,,,Vinyl,82
+style_year,Tribal House,2016.0,,,All,446
+style_year,Tribal House,2016.0,,,Vinyl,124
+style_year,Tribal House,2017.0,,,All,388
+style_year,Tribal House,2017.0,,,Vinyl,87
+style_year,Tribal House,2018.0,,,All,438
+style_year,Tribal House,2018.0,,,Vinyl,103
+style_year,Tribal House,2019.0,,,All,374
+style_year,Tribal House,2019.0,,,Vinyl,92
+style_year,Tribal House,2020.0,,,All,467
+style_year,Tribal House,2020.0,,,Vinyl,70
+style_year,Tribal House,2021.0,,,All,388
+style_year,Tribal House,2021.0,,,Vinyl,55
+style_year,Tribal House,2022.0,,,All,362
+style_year,Tribal House,2022.0,,,Vinyl,68
+style_year,Tribal House,2023.0,,,All,401
+style_year,Tribal House,2023.0,,,Vinyl,76
+style_year,Tribal House,2024.0,,,All,378
+style_year,Tribal House,2024.0,,,Vinyl,64
+style_year,Tribal House,2025.0,,,All,384
+style_year,Tribal House,2025.0,,,Vinyl,69
+style_year,Tribal House,2026.0,,,All,198
+style_year,Tribal House,2026.0,,,Vinyl,70
+style_year,Garage House,2010.0,,,All,712
+style_year,Garage House,2010.0,,,Vinyl,146
+style_year,Garage House,2011.0,,,All,752
+style_year,Garage House,2011.0,,,Vinyl,180
+style_year,Garage House,2012.0,,,All,910
+style_year,Garage House,2012.0,,,Vinyl,203
+style_year,Garage House,2013.0,,,All,814
+style_year,Garage House,2013.0,,,Vinyl,168
+style_year,Garage House,2014.0,,,All,798
+style_year,Garage House,2014.0,,,Vinyl,156
+style_year,Garage House,2015.0,,,All,742
+style_year,Garage House,2015.0,,,Vinyl,102
+style_year,Garage House,2016.0,,,All,608
+style_year,Garage House,2016.0,,,Vinyl,109
+style_year,Garage House,2017.0,,,All,597
+style_year,Garage House,2017.0,,,Vinyl,128
+style_year,Garage House,2018.0,,,All,655
+style_year,Garage House,2018.0,,,Vinyl,139
+style_year,Garage House,2019.0,,,All,735
+style_year,Garage House,2019.0,,,Vinyl,175
+style_year,Garage House,2020.0,,,All,847
+style_year,Garage House,2020.0,,,Vinyl,190
+style_year,Garage House,2021.0,,,All,927
+style_year,Garage House,2021.0,,,Vinyl,213
+style_year,Garage House,2022.0,,,All,856
+style_year,Garage House,2022.0,,,Vinyl,192
+style_year,Garage House,2023.0,,,All,878
+style_year,Garage House,2023.0,,,Vinyl,208
+style_year,Garage House,2024.0,,,All,767
+style_year,Garage House,2024.0,,,Vinyl,228
+style_year,Garage House,2025.0,,,All,768
+style_year,Garage House,2025.0,,,Vinyl,231
+style_year,Garage House,2026.0,,,All,649
+style_year,Garage House,2026.0,,,Vinyl,265
+style_year,Acid House,2010.0,,,All,771
+style_year,Acid House,2010.0,,,Vinyl,204
+style_year,Acid House,2011.0,,,All,956
+style_year,Acid House,2011.0,,,Vinyl,291
+style_year,Acid House,2012.0,,,All,939
+style_year,Acid House,2012.0,,,Vinyl,320
+style_year,Acid House,2013.0,,,All,1109
+style_year,Acid House,2013.0,,,Vinyl,401
+style_year,Acid House,2014.0,,,All,1239
+style_year,Acid House,2014.0,,,Vinyl,447
+style_year,Acid House,2015.0,,,All,1252
+style_year,Acid House,2015.0,,,Vinyl,502
+style_year,Acid House,2016.0,,,All,1331
+style_year,Acid House,2016.0,,,Vinyl,620
+style_year,Acid House,2017.0,,,All,1414
+style_year,Acid House,2017.0,,,Vinyl,565
+style_year,Acid House,2018.0,,,All,1327
+style_year,Acid House,2018.0,,,Vinyl,529
+style_year,Acid House,2019.0,,,All,1365
+style_year,Acid House,2019.0,,,Vinyl,518
+style_year,Acid House,2020.0,,,All,1594
+style_year,Acid House,2020.0,,,Vinyl,527
+style_year,Acid House,2021.0,,,All,1303
+style_year,Acid House,2021.0,,,Vinyl,479
+style_year,Acid House,2022.0,,,All,1190
+style_year,Acid House,2022.0,,,Vinyl,433
+style_year,Acid House,2023.0,,,All,1147
+style_year,Acid House,2023.0,,,Vinyl,454
+style_year,Acid House,2024.0,,,All,1053
+style_year,Acid House,2024.0,,,Vinyl,426
+style_year,Acid House,2025.0,,,All,1100
+style_year,Acid House,2025.0,,,Vinyl,448
+style_year,Acid House,2026.0,,,All,763
+style_year,Acid House,2026.0,,,Vinyl,379
+style_year,Afro / Cosmic,2010.0,,,All,0
+style_year,Afro / Cosmic,2010.0,,,Vinyl,0
+style_year,Afro / Cosmic,2011.0,,,All,0
+style_year,Afro / Cosmic,2011.0,,,Vinyl,0
+style_year,Afro / Cosmic,2012.0,,,All,0
+style_year,Afro / Cosmic,2012.0,,,Vinyl,0
+style_year,Afro / Cosmic,2013.0,,,All,0
+style_year,Afro / Cosmic,2013.0,,,Vinyl,0
+style_year,Afro / Cosmic,2014.0,,,All,0
+style_year,Afro / Cosmic,2014.0,,,Vinyl,0
+style_year,Afro / Cosmic,2015.0,,,All,0
+style_year,Afro / Cosmic,2015.0,,,Vinyl,0
+style_year,Afro / Cosmic,2016.0,,,All,0
+style_year,Afro / Cosmic,2016.0,,,Vinyl,0
+style_year,Afro / Cosmic,2017.0,,,All,0
+style_year,Afro / Cosmic,2017.0,,,Vinyl,0
+style_year,Afro / Cosmic,2018.0,,,All,0
+style_year,Afro / Cosmic,2018.0,,,Vinyl,0
+style_year,Afro / Cosmic,2019.0,,,All,0
+style_year,Afro / Cosmic,2019.0,,,Vinyl,0
+style_year,Afro / Cosmic,2020.0,,,All,0
+style_year,Afro / Cosmic,2020.0,,,Vinyl,0
+style_year,Afro / Cosmic,2021.0,,,All,0
+style_year,Afro / Cosmic,2021.0,,,Vinyl,0
+style_year,Afro / Cosmic,2022.0,,,All,0
+style_year,Afro / Cosmic,2022.0,,,Vinyl,0
+style_year,Afro / Cosmic,2023.0,,,All,0
+style_year,Afro / Cosmic,2023.0,,,Vinyl,0
+style_year,Afro / Cosmic,2024.0,,,All,0
+style_year,Afro / Cosmic,2024.0,,,Vinyl,0
+style_year,Afro / Cosmic,2025.0,,,All,0
+style_year,Afro / Cosmic,2025.0,,,Vinyl,0
+style_year,Afro / Cosmic,2026.0,,,All,0
+style_year,Afro / Cosmic,2026.0,,,Vinyl,0
+style_year,Nu-Disco,2010.0,,,All,257
+style_year,Nu-Disco,2010.0,,,Vinyl,64
+style_year,Nu-Disco,2011.0,,,All,373
+style_year,Nu-Disco,2011.0,,,Vinyl,81
+style_year,Nu-Disco,2012.0,,,All,366
+style_year,Nu-Disco,2012.0,,,Vinyl,72
+style_year,Nu-Disco,2013.0,,,All,496
+style_year,Nu-Disco,2013.0,,,Vinyl,100
+style_year,Nu-Disco,2014.0,,,All,652
+style_year,Nu-Disco,2014.0,,,Vinyl,91
+style_year,Nu-Disco,2015.0,,,All,957
+style_year,Nu-Disco,2015.0,,,Vinyl,144
+style_year,Nu-Disco,2016.0,,,All,2076
+style_year,Nu-Disco,2016.0,,,Vinyl,414
+style_year,Nu-Disco,2017.0,,,All,2142
+style_year,Nu-Disco,2017.0,,,Vinyl,468
+style_year,Nu-Disco,2018.0,,,All,2090
+style_year,Nu-Disco,2018.0,,,Vinyl,559
+style_year,Nu-Disco,2019.0,,,All,2032
+style_year,Nu-Disco,2019.0,,,Vinyl,584
+style_year,Nu-Disco,2020.0,,,All,2154
+style_year,Nu-Disco,2020.0,,,Vinyl,533
+style_year,Nu-Disco,2021.0,,,All,2233
+style_year,Nu-Disco,2021.0,,,Vinyl,460
+style_year,Nu-Disco,2022.0,,,All,2075
+style_year,Nu-Disco,2022.0,,,Vinyl,419
+style_year,Nu-Disco,2023.0,,,All,1918
+style_year,Nu-Disco,2023.0,,,Vinyl,366
+style_year,Nu-Disco,2024.0,,,All,1820
+style_year,Nu-Disco,2024.0,,,Vinyl,357
+style_year,Nu-Disco,2025.0,,,All,1718
+style_year,Nu-Disco,2025.0,,,Vinyl,373
+style_year,Nu-Disco,2026.0,,,All,1316
+style_year,Nu-Disco,2026.0,,,Vinyl,301
+style_year,Electro House,2010.0,,,All,9296
+style_year,Electro House,2010.0,,,Vinyl,700
+style_year,Electro House,2011.0,,,All,9088
+style_year,Electro House,2011.0,,,Vinyl,513
+style_year,Electro House,2012.0,,,All,9399
+style_year,Electro House,2012.0,,,Vinyl,493
+style_year,Electro House,2013.0,,,All,9871
+style_year,Electro House,2013.0,,,Vinyl,343
+style_year,Electro House,2014.0,,,All,8945
+style_year,Electro House,2014.0,,,Vinyl,337
+style_year,Electro House,2015.0,,,All,7629
+style_year,Electro House,2015.0,,,Vinyl,342
+style_year,Electro House,2016.0,,,All,6606
+style_year,Electro House,2016.0,,,Vinyl,477
+style_year,Electro House,2017.0,,,All,5327
+style_year,Electro House,2017.0,,,Vinyl,478
+style_year,Electro House,2018.0,,,All,5002
+style_year,Electro House,2018.0,,,Vinyl,483
+style_year,Electro House,2019.0,,,All,4593
+style_year,Electro House,2019.0,,,Vinyl,506
+style_year,Electro House,2020.0,,,All,4479
+style_year,Electro House,2020.0,,,Vinyl,485
+style_year,Electro House,2021.0,,,All,3845
+style_year,Electro House,2021.0,,,Vinyl,501
+style_year,Electro House,2022.0,,,All,3210
+style_year,Electro House,2022.0,,,Vinyl,680
+style_year,Electro House,2023.0,,,All,2694
+style_year,Electro House,2023.0,,,Vinyl,584
+style_year,Electro House,2024.0,,,All,2365
+style_year,Electro House,2024.0,,,Vinyl,628
+style_year,Electro House,2025.0,,,All,2198
+style_year,Electro House,2025.0,,,Vinyl,640
+style_year,Electro House,2026.0,,,All,1411
+style_year,Electro House,2026.0,,,Vinyl,486
+style_year,UK Garage,2010.0,,,All,867
+style_year,UK Garage,2010.0,,,Vinyl,209
+style_year,UK Garage,2011.0,,,All,1048
+style_year,UK Garage,2011.0,,,Vinyl,249
+style_year,UK Garage,2012.0,,,All,1206
+style_year,UK Garage,2012.0,,,Vinyl,259
+style_year,UK Garage,2013.0,,,All,1039
+style_year,UK Garage,2013.0,,,Vinyl,188
+style_year,UK Garage,2014.0,,,All,933
+style_year,UK Garage,2014.0,,,Vinyl,160
+style_year,UK Garage,2015.0,,,All,718
+style_year,UK Garage,2015.0,,,Vinyl,95
+style_year,UK Garage,2016.0,,,All,699
+style_year,UK Garage,2016.0,,,Vinyl,98
+style_year,UK Garage,2017.0,,,All,758
+style_year,UK Garage,2017.0,,,Vinyl,101
+style_year,UK Garage,2018.0,,,All,943
+style_year,UK Garage,2018.0,,,Vinyl,144
+style_year,UK Garage,2019.0,,,All,1001
+style_year,UK Garage,2019.0,,,Vinyl,212
+style_year,UK Garage,2020.0,,,All,1159
+style_year,UK Garage,2020.0,,,Vinyl,367
+style_year,UK Garage,2021.0,,,All,1397
+style_year,UK Garage,2021.0,,,Vinyl,403
+style_year,UK Garage,2022.0,,,All,1149
+style_year,UK Garage,2022.0,,,Vinyl,360
+style_year,UK Garage,2023.0,,,All,1071
+style_year,UK Garage,2023.0,,,Vinyl,324
+style_year,UK Garage,2024.0,,,All,1032
+style_year,UK Garage,2024.0,,,Vinyl,305
+style_year,UK Garage,2025.0,,,All,1085
+style_year,UK Garage,2025.0,,,Vinyl,374
+style_year,UK Garage,2026.0,,,All,757
+style_year,UK Garage,2026.0,,,Vinyl,323
+style_country,House,,UK,2010-14,All,41247
+style_country,House,,UK,2015-19,All,35957
+style_country,House,,UK,2020-26,All,40258
+style_country,House,,Germany,2010-14,All,33746
+style_country,House,,Germany,2015-19,All,23403
+style_country,House,,Germany,2020-26,All,20335
+style_country,House,,Netherlands,2010-14,All,12077
+style_country,House,,Netherlands,2015-19,All,14008
+style_country,House,,Netherlands,2020-26,All,16901
+style_country,House,,Spain,2010-14,All,8809
+style_country,House,,Spain,2015-19,All,6161
+style_country,House,,Spain,2020-26,All,8672
+style_country,House,,Italy,2010-14,All,16210
+style_country,House,,Italy,2015-19,All,16620
+style_country,House,,Italy,2020-26,All,19300
+style_country,House,,France,2010-14,All,9437
+style_country,House,,France,2015-19,All,7546
+style_country,House,,France,2020-26,All,7282
+style_country,House,,Romania,2010-14,All,1373
+style_country,House,,Romania,2015-19,All,1104
+style_country,House,,Romania,2020-26,All,1313
+style_country,House,,US,2010-14,All,32548
+style_country,House,,US,2015-19,All,29848
+style_country,House,,US,2020-26,All,22828
+style_country,House,,Brazil,2010-14,All,1601
+style_country,House,,Brazil,2015-19,All,1681
+style_country,House,,Brazil,2020-26,All,1897
+style_country,House,,Mexico,2010-14,All,1876
+style_country,House,,Mexico,2015-19,All,1414
+style_country,House,,Mexico,2020-26,All,1627
+style_country,House,,Colombia,2010-14,All,984
+style_country,House,,Colombia,2015-19,All,743
+style_country,House,,Colombia,2020-26,All,567
+style_country,House,,South Africa,2010-14,All,752
+style_country,House,,South Africa,2015-19,All,463
+style_country,House,,South Africa,2020-26,All,486
+style_country,Deep House,,UK,2010-14,All,8826
+style_country,Deep House,,UK,2015-19,All,9290
+style_country,Deep House,,UK,2020-26,All,7666
+style_country,Deep House,,Germany,2010-14,All,8707
+style_country,Deep House,,Germany,2015-19,All,8028
+style_country,Deep House,,Germany,2020-26,All,5901
+style_country,Deep House,,Netherlands,2010-14,All,1322
+style_country,Deep House,,Netherlands,2015-19,All,1930
+style_country,Deep House,,Netherlands,2020-26,All,1842
+style_country,Deep House,,Spain,2010-14,All,1884
+style_country,Deep House,,Spain,2015-19,All,1767
+style_country,Deep House,,Spain,2020-26,All,1244
+style_country,Deep House,,Italy,2010-14,All,2355
+style_country,Deep House,,Italy,2015-19,All,2942
+style_country,Deep House,,Italy,2020-26,All,3273
+style_country,Deep House,,France,2010-14,All,1894
+style_country,Deep House,,France,2015-19,All,2252
+style_country,Deep House,,France,2020-26,All,1756
+style_country,Deep House,,Romania,2010-14,All,308
+style_country,Deep House,,Romania,2015-19,All,318
+style_country,Deep House,,Romania,2020-26,All,215
+style_country,Deep House,,US,2010-14,All,6632
+style_country,Deep House,,US,2015-19,All,6469
+style_country,Deep House,,US,2020-26,All,4477
+style_country,Deep House,,Brazil,2010-14,All,361
+style_country,Deep House,,Brazil,2015-19,All,300
+style_country,Deep House,,Brazil,2020-26,All,203
+style_country,Deep House,,Mexico,2010-14,All,332
+style_country,Deep House,,Mexico,2015-19,All,279
+style_country,Deep House,,Mexico,2020-26,All,291
+style_country,Deep House,,Colombia,2010-14,All,179
+style_country,Deep House,,Colombia,2015-19,All,151
+style_country,Deep House,,Colombia,2020-26,All,106
+style_country,Deep House,,South Africa,2010-14,All,242
+style_country,Deep House,,South Africa,2015-19,All,203
+style_country,Deep House,,South Africa,2020-26,All,230
+style_country,Tech House,,UK,2010-14,All,8081
+style_country,Tech House,,UK,2015-19,All,6936
+style_country,Tech House,,UK,2020-26,All,6220
+style_country,Tech House,,Germany,2010-14,All,15000
+style_country,Tech House,,Germany,2015-19,All,8035
+style_country,Tech House,,Germany,2020-26,All,6086
+style_country,Tech House,,Netherlands,2010-14,All,2475
+style_country,Tech House,,Netherlands,2015-19,All,1232
+style_country,Tech House,,Netherlands,2020-26,All,2308
+style_country,Tech House,,Spain,2010-14,All,3890
+style_country,Tech House,,Spain,2015-19,All,2232
+style_country,Tech House,,Spain,2020-26,All,2419
+style_country,Tech House,,Italy,2010-14,All,5866
+style_country,Tech House,,Italy,2015-19,All,4788
+style_country,Tech House,,Italy,2020-26,All,4514
+style_country,Tech House,,France,2010-14,All,1939
+style_country,Tech House,,France,2015-19,All,1201
+style_country,Tech House,,France,2020-26,All,1317
+style_country,Tech House,,Romania,2010-14,All,592
+style_country,Tech House,,Romania,2015-19,All,375
+style_country,Tech House,,Romania,2020-26,All,436
+style_country,Tech House,,US,2010-14,All,5621
+style_country,Tech House,,US,2015-19,All,4760
+style_country,Tech House,,US,2020-26,All,3360
+style_country,Tech House,,Brazil,2010-14,All,457
+style_country,Tech House,,Brazil,2015-19,All,491
+style_country,Tech House,,Brazil,2020-26,All,926
+style_country,Tech House,,Mexico,2010-14,All,725
+style_country,Tech House,,Mexico,2015-19,All,540
+style_country,Tech House,,Mexico,2020-26,All,482
+style_country,Tech House,,Colombia,2010-14,All,614
+style_country,Tech House,,Colombia,2015-19,All,317
+style_country,Tech House,,Colombia,2020-26,All,165
+style_country,Tech House,,South Africa,2010-14,All,39
+style_country,Tech House,,South Africa,2015-19,All,32
+style_country,Tech House,,South Africa,2020-26,All,36
+style_country,Minimal,,UK,2010-14,All,3416
+style_country,Minimal,,UK,2015-19,All,3542
+style_country,Minimal,,UK,2020-26,All,3303
+style_country,Minimal,,Germany,2010-14,All,8324
+style_country,Minimal,,Germany,2015-19,All,5737
+style_country,Minimal,,Germany,2020-26,All,5218
+style_country,Minimal,,Netherlands,2010-14,All,897
+style_country,Minimal,,Netherlands,2015-19,All,762
+style_country,Minimal,,Netherlands,2020-26,All,940
+style_country,Minimal,,Spain,2010-14,All,1235
+style_country,Minimal,,Spain,2015-19,All,1046
+style_country,Minimal,,Spain,2020-26,All,1038
+style_country,Minimal,,Italy,2010-14,All,2762
+style_country,Minimal,,Italy,2015-19,All,2154
+style_country,Minimal,,Italy,2020-26,All,2676
+style_country,Minimal,,France,2010-14,All,1450
+style_country,Minimal,,France,2015-19,All,1553
+style_country,Minimal,,France,2020-26,All,1408
+style_country,Minimal,,Romania,2010-14,All,293
+style_country,Minimal,,Romania,2015-19,All,636
+style_country,Minimal,,Romania,2020-26,All,747
+style_country,Minimal,,US,2010-14,All,4546
+style_country,Minimal,,US,2015-19,All,4238
+style_country,Minimal,,US,2020-26,All,3478
+style_country,Minimal,,Brazil,2010-14,All,308
+style_country,Minimal,,Brazil,2015-19,All,212
+style_country,Minimal,,Brazil,2020-26,All,217
+style_country,Minimal,,Mexico,2010-14,All,162
+style_country,Minimal,,Mexico,2015-19,All,176
+style_country,Minimal,,Mexico,2020-26,All,376
+style_country,Minimal,,Colombia,2010-14,All,191
+style_country,Minimal,,Colombia,2015-19,All,107
+style_country,Minimal,,Colombia,2020-26,All,232
+style_country,Minimal,,South Africa,2010-14,All,11
+style_country,Minimal,,South Africa,2015-19,All,29
+style_country,Minimal,,South Africa,2020-26,All,22
+style_country,Progressive House,,UK,2010-14,All,6103
+style_country,Progressive House,,UK,2015-19,All,4746
+style_country,Progressive House,,UK,2020-26,All,6607
+style_country,Progressive House,,Germany,2010-14,All,3138
+style_country,Progressive House,,Germany,2015-19,All,2117
+style_country,Progressive House,,Germany,2020-26,All,3239
+style_country,Progressive House,,Netherlands,2010-14,All,4712
+style_country,Progressive House,,Netherlands,2015-19,All,3415
+style_country,Progressive House,,Netherlands,2020-26,All,3512
+style_country,Progressive House,,Spain,2010-14,All,1018
+style_country,Progressive House,,Spain,2015-19,All,795
+style_country,Progressive House,,Spain,2020-26,All,2392
+style_country,Progressive House,,Italy,2010-14,All,1798
+style_country,Progressive House,,Italy,2015-19,All,858
+style_country,Progressive House,,Italy,2020-26,All,1829
+style_country,Progressive House,,France,2010-14,All,907
+style_country,Progressive House,,France,2015-19,All,367
+style_country,Progressive House,,France,2020-26,All,536
+style_country,Progressive House,,Romania,2010-14,All,198
+style_country,Progressive House,,Romania,2015-19,All,83
+style_country,Progressive House,,Romania,2020-26,All,120
+style_country,Progressive House,,US,2010-14,All,5297
+style_country,Progressive House,,US,2015-19,All,3756
+style_country,Progressive House,,US,2020-26,All,2934
+style_country,Progressive House,,Brazil,2010-14,All,284
+style_country,Progressive House,,Brazil,2015-19,All,283
+style_country,Progressive House,,Brazil,2020-26,All,397
+style_country,Progressive House,,Mexico,2010-14,All,395
+style_country,Progressive House,,Mexico,2015-19,All,249
+style_country,Progressive House,,Mexico,2020-26,All,218
+style_country,Progressive House,,Colombia,2010-14,All,173
+style_country,Progressive House,,Colombia,2015-19,All,107
+style_country,Progressive House,,Colombia,2020-26,All,120
+style_country,Progressive House,,South Africa,2010-14,All,65
+style_country,Progressive House,,South Africa,2015-19,All,22
+style_country,Progressive House,,South Africa,2020-26,All,29
+style_country,Tribal House,,UK,2010-14,All,326
+style_country,Tribal House,,UK,2015-19,All,326
+style_country,Tribal House,,UK,2020-26,All,375
+style_country,Tribal House,,Germany,2010-14,All,270
+style_country,Tribal House,,Germany,2015-19,All,210
+style_country,Tribal House,,Germany,2020-26,All,288
+style_country,Tribal House,,Netherlands,2010-14,All,111
+style_country,Tribal House,,Netherlands,2015-19,All,75
+style_country,Tribal House,,Netherlands,2020-26,All,114
+style_country,Tribal House,,Spain,2010-14,All,110
+style_country,Tribal House,,Spain,2015-19,All,118
+style_country,Tribal House,,Spain,2020-26,All,164
+style_country,Tribal House,,Italy,2010-14,All,161
+style_country,Tribal House,,Italy,2015-19,All,141
+style_country,Tribal House,,Italy,2020-26,All,113
+style_country,Tribal House,,France,2010-14,All,123
+style_country,Tribal House,,France,2015-19,All,102
+style_country,Tribal House,,France,2020-26,All,88
+style_country,Tribal House,,Romania,2010-14,All,7
+style_country,Tribal House,,Romania,2015-19,All,3
+style_country,Tribal House,,Romania,2020-26,All,3
+style_country,Tribal House,,US,2010-14,All,496
+style_country,Tribal House,,US,2015-19,All,288
+style_country,Tribal House,,US,2020-26,All,373
+style_country,Tribal House,,Brazil,2010-14,All,28
+style_country,Tribal House,,Brazil,2015-19,All,50
+style_country,Tribal House,,Brazil,2020-26,All,26
+style_country,Tribal House,,Mexico,2010-14,All,40
+style_country,Tribal House,,Mexico,2015-19,All,59
+style_country,Tribal House,,Mexico,2020-26,All,53
+style_country,Tribal House,,Colombia,2010-14,All,7
+style_country,Tribal House,,Colombia,2015-19,All,6
+style_country,Tribal House,,Colombia,2020-26,All,5
+style_country,Tribal House,,South Africa,2010-14,All,51
+style_country,Tribal House,,South Africa,2015-19,All,28
+style_country,Tribal House,,South Africa,2020-26,All,66
+style_country,Nu-Disco,,UK,2010-14,All,433
+style_country,Nu-Disco,,UK,2015-19,All,1868
+style_country,Nu-Disco,,UK,2020-26,All,3351
+style_country,Nu-Disco,,Germany,2010-14,All,229
+style_country,Nu-Disco,,Germany,2015-19,All,887
+style_country,Nu-Disco,,Germany,2020-26,All,1402
+style_country,Nu-Disco,,Netherlands,2010-14,All,41
+style_country,Nu-Disco,,Netherlands,2015-19,All,240
+style_country,Nu-Disco,,Netherlands,2020-26,All,340
+style_country,Nu-Disco,,Spain,2010-14,All,50
+style_country,Nu-Disco,,Spain,2015-19,All,317
+style_country,Nu-Disco,,Spain,2020-26,All,387
+style_country,Nu-Disco,,Italy,2010-14,All,94
+style_country,Nu-Disco,,Italy,2015-19,All,905
+style_country,Nu-Disco,,Italy,2020-26,All,1503
+style_country,Nu-Disco,,France,2010-14,All,121
+style_country,Nu-Disco,,France,2015-19,All,554
+style_country,Nu-Disco,,France,2020-26,All,398
+style_country,Nu-Disco,,Romania,2010-14,All,1
+style_country,Nu-Disco,,Romania,2015-19,All,15
+style_country,Nu-Disco,,Romania,2020-26,All,203
+style_country,Nu-Disco,,US,2010-14,All,364
+style_country,Nu-Disco,,US,2015-19,All,1410
+style_country,Nu-Disco,,US,2020-26,All,1028
+style_country,Nu-Disco,,Brazil,2010-14,All,10
+style_country,Nu-Disco,,Brazil,2015-19,All,39
+style_country,Nu-Disco,,Brazil,2020-26,All,43
+style_country,Nu-Disco,,Mexico,2010-14,All,20
+style_country,Nu-Disco,,Mexico,2015-19,All,66
+style_country,Nu-Disco,,Mexico,2020-26,All,55
+style_country,Nu-Disco,,Colombia,2010-14,All,1
+style_country,Nu-Disco,,Colombia,2015-19,All,11
+style_country,Nu-Disco,,Colombia,2020-26,All,13
+style_country,Nu-Disco,,South Africa,2010-14,All,0
+style_country,Nu-Disco,,South Africa,2015-19,All,5
+style_country,Nu-Disco,,South Africa,2020-26,All,1
+style_country,Electro House,,UK,2010-14,All,5980
+style_country,Electro House,,UK,2015-19,All,2867
+style_country,Electro House,,UK,2020-26,All,2213
+style_country,Electro House,,Germany,2010-14,All,5635
+style_country,Electro House,,Germany,2015-19,All,3170
+style_country,Electro House,,Germany,2020-26,All,1756
+style_country,Electro House,,Netherlands,2010-14,All,3334
+style_country,Electro House,,Netherlands,2015-19,All,4192
+style_country,Electro House,,Netherlands,2020-26,All,4662
+style_country,Electro House,,Spain,2010-14,All,685
+style_country,Electro House,,Spain,2015-19,All,334
+style_country,Electro House,,Spain,2020-26,All,385
+style_country,Electro House,,Italy,2010-14,All,3026
+style_country,Electro House,,Italy,2015-19,All,1250
+style_country,Electro House,,Italy,2020-26,All,707
+style_country,Electro House,,France,2010-14,All,2464
+style_country,Electro House,,France,2015-19,All,1131
+style_country,Electro House,,France,2020-26,All,1333
+style_country,Electro House,,Romania,2010-14,All,167
+style_country,Electro House,,Romania,2015-19,All,129
+style_country,Electro House,,Romania,2020-26,All,119
+style_country,Electro House,,US,2010-14,All,7030
+style_country,Electro House,,US,2015-19,All,4164
+style_country,Electro House,,US,2020-26,All,1655
+style_country,Electro House,,Brazil,2010-14,All,386
+style_country,Electro House,,Brazil,2015-19,All,321
+style_country,Electro House,,Brazil,2020-26,All,121
+style_country,Electro House,,Mexico,2010-14,All,380
+style_country,Electro House,,Mexico,2015-19,All,251
+style_country,Electro House,,Mexico,2020-26,All,77
+style_country,Electro House,,Colombia,2010-14,All,89
+style_country,Electro House,,Colombia,2015-19,All,24
+style_country,Electro House,,Colombia,2020-26,All,43
+style_country,Electro House,,South Africa,2010-14,All,110
+style_country,Electro House,,South Africa,2015-19,All,30
+style_country,Electro House,,South Africa,2020-26,All,12
+style_country,UK Garage,,UK,2010-14,All,2997
+style_country,UK Garage,,UK,2015-19,All,1931
+style_country,UK Garage,,UK,2020-26,All,4347
+style_country,UK Garage,,Germany,2010-14,All,196
+style_country,UK Garage,,Germany,2015-19,All,125
+style_country,UK Garage,,Germany,2020-26,All,193
+style_country,UK Garage,,Netherlands,2010-14,All,78
+style_country,UK Garage,,Netherlands,2015-19,All,59
+style_country,UK Garage,,Netherlands,2020-26,All,206
+style_country,UK Garage,,Spain,2010-14,All,32
+style_country,UK Garage,,Spain,2015-19,All,60
+style_country,UK Garage,,Spain,2020-26,All,181
+style_country,UK Garage,,Italy,2010-14,All,38
+style_country,UK Garage,,Italy,2015-19,All,38
+style_country,UK Garage,,Italy,2020-26,All,76
+style_country,UK Garage,,France,2010-14,All,78
+style_country,UK Garage,,France,2015-19,All,88
+style_country,UK Garage,,France,2020-26,All,147
+style_country,UK Garage,,Romania,2010-14,All,23
+style_country,UK Garage,,Romania,2015-19,All,12
+style_country,UK Garage,,Romania,2020-26,All,8
+style_country,UK Garage,,US,2010-14,All,530
+style_country,UK Garage,,US,2015-19,All,338
+style_country,UK Garage,,US,2020-26,All,489
+style_country,UK Garage,,Brazil,2010-14,All,4
+style_country,UK Garage,,Brazil,2015-19,All,7
+style_country,UK Garage,,Brazil,2020-26,All,21
+style_country,UK Garage,,Mexico,2010-14,All,23
+style_country,UK Garage,,Mexico,2015-19,All,13
+style_country,UK Garage,,Mexico,2020-26,All,26
+style_country,UK Garage,,Colombia,2010-14,All,0
+style_country,UK Garage,,Colombia,2015-19,All,2
+style_country,UK Garage,,Colombia,2020-26,All,5
+style_country,UK Garage,,South Africa,2010-14,All,7
+style_country,UK Garage,,South Africa,2015-19,All,1
+style_country,UK Garage,,South Africa,2020-26,All,1
+style_country,Garage House,,UK,2010-14,All,1870
+style_country,Garage House,,UK,2015-19,All,1371
+style_country,Garage House,,UK,2020-26,All,2409
+style_country,Garage House,,Germany,2010-14,All,190
+style_country,Garage House,,Germany,2015-19,All,140
+style_country,Garage House,,Germany,2020-26,All,208
+style_country,Garage House,,Netherlands,2010-14,All,80
+style_country,Garage House,,Netherlands,2015-19,All,64
+style_country,Garage House,,Netherlands,2020-26,All,147
+style_country,Garage House,,Spain,2010-14,All,31
+style_country,Garage House,,Spain,2015-19,All,12
+style_country,Garage House,,Spain,2020-26,All,94
+style_country,Garage House,,Italy,2010-14,All,91
+style_country,Garage House,,Italy,2015-19,All,79
+style_country,Garage House,,Italy,2020-26,All,224
+style_country,Garage House,,France,2010-14,All,154
+style_country,Garage House,,France,2015-19,All,103
+style_country,Garage House,,France,2020-26,All,198
+style_country,Garage House,,Romania,2010-14,All,18
+style_country,Garage House,,Romania,2015-19,All,6
+style_country,Garage House,,Romania,2020-26,All,7
+style_country,Garage House,,US,2010-14,All,681
+style_country,Garage House,,US,2015-19,All,556
+style_country,Garage House,,US,2020-26,All,680
+style_country,Garage House,,Brazil,2010-14,All,8
+style_country,Garage House,,Brazil,2015-19,All,10
+style_country,Garage House,,Brazil,2020-26,All,28
+style_country,Garage House,,Mexico,2010-14,All,15
+style_country,Garage House,,Mexico,2015-19,All,18
+style_country,Garage House,,Mexico,2020-26,All,25
+style_country,Garage House,,Colombia,2010-14,All,2
+style_country,Garage House,,Colombia,2015-19,All,2
+style_country,Garage House,,Colombia,2020-26,All,3
+style_country,Garage House,,South Africa,2010-14,All,11
+style_country,Garage House,,South Africa,2015-19,All,5
+style_country,Garage House,,South Africa,2020-26,All,1
+country_total,Electronic (all),,UK,2010-14,All,136195
+country_total,Electronic (all),,UK,2015-19,All,136588
+country_total,Electronic (all),,UK,2020-26,All,161713
+country_total,Electronic (all),,Germany,2010-14,All,81799
+country_total,Electronic (all),,Germany,2015-19,All,79867
+country_total,Electronic (all),,Germany,2020-26,All,89981
+country_total,Electronic (all),,Netherlands,2010-14,All,34599
+country_total,Electronic (all),,Netherlands,2015-19,All,46549
+country_total,Electronic (all),,Netherlands,2020-26,All,65214
+country_total,Electronic (all),,Spain,2010-14,All,21468
+country_total,Electronic (all),,Spain,2015-19,All,24371
+country_total,Electronic (all),,Spain,2020-26,All,32525
+country_total,Electronic (all),,Italy,2010-14,All,35765
+country_total,Electronic (all),,Italy,2015-19,All,43135
+country_total,Electronic (all),,Italy,2020-26,All,55625
+country_total,Electronic (all),,France,2010-14,All,31601
+country_total,Electronic (all),,France,2015-19,All,34353
+country_total,Electronic (all),,France,2020-26,All,37967
+country_total,Electronic (all),,Romania,2010-14,All,2519
+country_total,Electronic (all),,Romania,2015-19,All,2506
+country_total,Electronic (all),,Romania,2020-26,All,2869
+country_total,Electronic (all),,US,2010-14,All,126191
+country_total,Electronic (all),,US,2015-19,All,144114
+country_total,Electronic (all),,US,2020-26,All,146120
+country_total,Electronic (all),,Brazil,2010-14,All,4681
+country_total,Electronic (all),,Brazil,2015-19,All,7029
+country_total,Electronic (all),,Brazil,2020-26,All,7559
+country_total,Electronic (all),,Mexico,2010-14,All,4953
+country_total,Electronic (all),,Mexico,2015-19,All,5800
+country_total,Electronic (all),,Mexico,2020-26,All,7628
+country_total,Electronic (all),,Colombia,2010-14,All,1750
+country_total,Electronic (all),,Colombia,2015-19,All,2005
+country_total,Electronic (all),,Colombia,2020-26,All,2486
+country_total,Electronic (all),,South Africa,2010-14,All,1648
+country_total,Electronic (all),,South Africa,2015-19,All,1301
+country_total,Electronic (all),,South Africa,2020-26,All,1118

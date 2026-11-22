@@ -1,0 +1,37 @@
+table dim_style
+	lineageTag: e903060e-0528-4ee8-8b73-90bb8c736a09
+
+	column style_group
+		dataType: string
+		lineageTag: 05bb8292-8ede-44af-bb8f-dd90e3145078
+		summarizeBy: none
+		sourceColumn: style_group
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column colour
+		dataType: string
+		lineageTag: 347503c7-41e5-4a4e-8f70-892bdf9527e8
+		summarizeBy: none
+		sourceColumn: colour
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		lineageTag: 0675372c-3ff8-43c7-9f80-06e6502a3637
+		summarizeBy: sum
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_style = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Projects\journey-of-house\data\processed\dim_style.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"style_group", type text}, {"colour", type text}, {"sort_order", Int64.Type}})
+				in
+				    #"Changed Type"

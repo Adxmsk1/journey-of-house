@@ -1,0 +1,60 @@
+table fact_style_year
+	lineageTag: 4445a2bd-0116-420a-93bc-2353bd9aaf1a
+
+	column style_group
+		dataType: string
+		lineageTag: ed64f4d6-0dfb-4caa-a06d-0fa0b48b626c
+		summarizeBy: none
+		sourceColumn: style_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		lineageTag: c99b27af-e023-4861-8913-8c13e2c90609
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column format
+		dataType: string
+		lineageTag: 2d3c587e-468d-494b-8e3e-be764cc627d5
+		summarizeBy: none
+		sourceColumn: format
+
+		annotation SummarizationSetBy = Automatic
+
+	column releases
+		dataType: double
+		lineageTag: 611b742d-0bd3-478c-8e3b-cf4a7f49a010
+		summarizeBy: sum
+		sourceColumn: releases
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_of_year
+		dataType: double
+		lineageTag: f3a77c59-36d8-4f36-a927-3c2af30c5a54
+		summarizeBy: sum
+		sourceColumn: share_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_of_substyles
+		dataType: double
+		lineageTag: b1e904b2-acd0-4db2-9049-11d08d706619
+		summarizeBy: sum
+		sourceColumn: share_of_substyles
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_style_year = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Projects\journey-of-house\data\processed\fact_style_year.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"style_group", type text}, {"year", Int64.Type}, {"format", type text}, {"releases", type number}, {"share_of_year", type number}, {"share_of_substyles", type number}})
+				in
+				    #"Changed Type"

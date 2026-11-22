@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "The Journey of House"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bcc844a6-3cc8-4503-8fe6-345ee77c0e14"
+  }
+}

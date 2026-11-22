@@ -1,0 +1,112 @@
+table fact_brand_titles
+	lineageTag: aa7d919e-a52e-4e85-b327-01fd1c261a2c
+
+	measure 'Titles' = COUNTROWS(fact_brand_titles)
+		formatString: #,0
+		lineageTag: 633e7de0-b890-440a-a122-1d7e7b5e740e
+
+	column brand
+		dataType: string
+		lineageTag: a81814f4-1315-4a79-98ab-b99d8ee71000
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column title_key
+		dataType: int64
+		lineageTag: 187ec286-cd9e-47ce-8e40-fd5c359c47d5
+		summarizeBy: sum
+		sourceColumn: title_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		lineageTag: 4186b253-d634-4e4a-b419-606f4b288ed7
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column artist_credit
+		dataType: string
+		lineageTag: 1620d2ed-3021-4a5d-929f-ff29969ce69a
+		summarizeBy: none
+		sourceColumn: artist_credit
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 23a8ffa5-aa8f-4311-b910-f0e55906d7b3
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_vinyl
+		dataType: boolean
+		lineageTag: 799b09be-c99f-466b-92e9-70037faf16f0
+		summarizeBy: none
+		sourceColumn: on_vinyl
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_digital
+		dataType: boolean
+		lineageTag: 777b7937-44da-4194-9da2-9d09df194939
+		summarizeBy: none
+		sourceColumn: on_digital
+
+		annotation SummarizationSetBy = Automatic
+
+	column only_reissues
+		dataType: boolean
+		lineageTag: 5e2ecee5-8111-4e4d-89e3-19d92338ed6a
+		summarizeBy: none
+		sourceColumn: only_reissues
+
+		annotation SummarizationSetBy = Automatic
+
+	column have
+		dataType: double
+		lineageTag: bc26af14-27cd-4711-ab5f-1966e35cbfce
+		summarizeBy: sum
+		sourceColumn: have
+
+		annotation SummarizationSetBy = Automatic
+
+	column want
+		dataType: double
+		lineageTag: 7c0d98d7-597a-4c99-86b9-77a05c8d90b8
+		summarizeBy: sum
+		sourceColumn: want
+
+		annotation SummarizationSetBy = Automatic
+
+	column versions
+		dataType: int64
+		lineageTag: 4aad291d-2b2f-4283-855e-bd8f75da7f24
+		summarizeBy: sum
+		sourceColumn: versions
+
+		annotation SummarizationSetBy = Automatic
+
+	column main_style
+		dataType: string
+		lineageTag: a6421300-8697-4a8d-8c92-74f474628eae
+		summarizeBy: none
+		sourceColumn: main_style
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_brand_titles = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Projects\journey-of-house\data\processed\fact_brand_titles.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"brand", type text}, {"title_key", Int64.Type}, {"year", Int64.Type}, {"artist_credit", type text}, {"title", type text}, {"on_vinyl", type logical}, {"on_digital", type logical}, {"only_reissues", type logical}, {"have", type number}, {"want", type number}, {"versions", Int64.Type}, {"main_style", type text}})
+				in
+				    #"Changed Type"

@@ -1,0 +1,92 @@
+table fact_style_country
+	lineageTag: a4b6a157-2c99-4c0a-8f57-77ee590bdbc7
+
+	column style
+		dataType: string
+		lineageTag: 21f3b338-8fdc-4ac8-b350-ae2560aa31a4
+		summarizeBy: none
+		sourceColumn: style
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 4c780199-5f67-42d7-b1a7-74bcc565cefa
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column era
+		dataType: string
+		lineageTag: 6104c966-5664-4f89-a89f-26f2173196e0
+		summarizeBy: none
+		sourceColumn: era
+
+		annotation SummarizationSetBy = Automatic
+
+	column releases
+		dataType: int64
+		lineageTag: 7aae6a51-f758-4629-b6d3-15f0aa21cfb1
+		summarizeBy: sum
+		sourceColumn: releases
+
+		annotation SummarizationSetBy = Automatic
+
+	column share
+		dataType: double
+		lineageTag: 41d7d51d-4d07-4553-ac00-e4e683e8bd9e
+		summarizeBy: sum
+		sourceColumn: share
+
+		annotation SummarizationSetBy = Automatic
+
+	column style_index
+		dataType: double
+		lineageTag: d10c1145-ef6f-4775-a3be-6652c8a396a3
+		summarizeBy: sum
+		sourceColumn: style_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column pair
+		dataType: string
+		lineageTag: 9980fdf1-ec42-499a-8e81-04d0014872d2
+		summarizeBy: none
+		sourceColumn: pair
+
+		annotation SummarizationSetBy = Automatic
+
+	column style_colour
+		dataType: string
+		lineageTag: fd988928-dfd5-469c-934f-f7c2f87af365
+		summarizeBy: none
+		sourceColumn: style_colour
+
+		annotation SummarizationSetBy = Automatic
+
+	column era_rank
+		dataType: double
+		lineageTag: b59d1455-861a-45e0-bc02-de085ce2558d
+		summarizeBy: sum
+		sourceColumn: era_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_rank
+		dataType: double
+		lineageTag: b0a4aa70-9d8b-450b-a8fa-64f73e51f5b5
+		summarizeBy: sum
+		sourceColumn: country_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_style_country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Projects\journey-of-house\data\processed\fact_style_country.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"style", type text}, {"country", type text}, {"era", type text}, {"releases", Int64.Type}, {"share", type number}, {"style_index", type number}, {"pair", type text}, {"style_colour", type text}, {"era_rank", type number}, {"country_rank", type number}})
+				in
+				    #"Changed Type"
