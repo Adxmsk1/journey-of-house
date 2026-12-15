@@ -1,4 +1,4 @@
-# Data dictionary - The Journey of House
+# Data dictionary for The Journey of House
 
 Everything comes from the [Discogs](https://www.discogs.com) database through its public API, pulled once in
 November 2026 and saved here. Nothing in the report connects to Discogs: re-running `scripts/run_pipeline.py` rebuilds
@@ -81,16 +81,16 @@ artists each pair of brands shares (both directions, so the matrix fills on both
 one brand to the next brand they first appeared on.
 
 ## Gaps and quirks
-- **Discogs is built by collectors.** It's strongest on vinyl and underground labels and weaker on digital-only
-  releases, so raw counts fall in recent years as digital records go uncatalogued. The report uses shares wherever it
+- Discogs is built by collectors, so it is strongest on vinyl and underground labels and weaker on digital-only
+  releases, and raw counts fall in recent years as digital records go uncatalogued. The report uses shares wherever it
   can.
-- **Styles are user tags.** There's no Afro house style on Discogs (that sound is tagged deep or tribal house), and the
-  search can't match `Afro / Cosmic`, so it's dropped.
-- **Style match.** Each brand's catalogue comes from the label's own release list, and styles come from a second search
-  joined on release id. 78-100% of releases matched, depending on the label (checked in `sql/04_checks.sql`).
-- **Artist credits.** `A & B`, `A x B`, `A Feat. B` and `A, B` are split into separate artists. An `A & B` credit that
+- Styles are tags added by users. There's no Afro house style on Discogs (that sound is tagged deep or tribal house),
+  and the search can't match `Afro / Cosmic`, so it's dropped.
+- Each brand's catalogue comes from the label's own release list, and the styles come from a second search joined on
+  release id. 78-100% of releases matched, depending on the label (checked in `sql/04_checks.sql`).
+- Artist credits written as `A & B`, `A x B`, `A Feat. B` or `A, B` are split into separate artists. An `A & B` credit that
   appears on two or more records, where neither A nor B ever releases alone, is kept as one act (Walker & Royce, Chus &
   Ceballos). A few repeat collaborations between artists who never release solo here end up merged the same way.
   Different capitalisations of one name (`CamelPhat` / `Camelphat`) are merged to the most common spelling.
-- **Music On** (Marco Carola's party) has no record label on Discogs, so it isn't one of the 17.
-- **2026** only runs to November.
+- Music On (Marco Carola's party) has no record label on Discogs, so it isn't one of the 17.
+- The 2026 data only runs to November.

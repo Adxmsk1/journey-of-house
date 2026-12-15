@@ -1,22 +1,23 @@
-# Power BI - The Journey of House
+# Power BI report for The Journey of House
 
 `The Journey of House.pbip` is a Power BI project saved as text (TMDL for the model, PBIR JSON for the pages). It opens
 in Power BI Desktop with the data already loaded.
 
 ## The design
 
-The report is laid out like a white-label test pressing: inner-sleeve paper, vinyl black, rubber-stamp blue and red,
-and a spine down the left of every page with its side and track (A1-A3, B1-B3). The cover is the one bold piece: a
-record pulled half out of its sleeve, drawn from the data, where every groove is a year and the colours are that year's
-mix of house styles.
+The report is laid out like a white-label test pressing, with inner-sleeve paper, vinyl black, rubber-stamp blue and
+red, and a spine down the left of every page showing its side and track (A1-A3, B1-B3). The cover shows a record pulled
+half out of its sleeve and drawn from the data, where every groove is a year and the colours are that year's mix of
+house styles.
 
-- **Type** - [Big Shoulders](https://github.com/xotypeco/big_shoulders), the open-source typeface made for the City of
-  Chicago, where house started, for the cover and page titles (drawn into the artwork, licence in `design/fonts`).
-  Franklin Gothic Medium for headings in the report and Segoe UI for text, so it renders on any Windows machine.
-- **Colour** - one colour per sound, checked for colour-blind separation and contrast with a palette validator. Text
-  is always ink; the colour sits on the mark beside it.
-- **Artwork** - `design/art.py` draws the cover, the page backgrounds and the label stickers behind the A1 stats with
-  Pillow, from the same data as the report.
+- The cover and page titles use [Big Shoulders](https://github.com/xotypeco/big_shoulders), the open-source typeface
+  made for the City of Chicago, where house music started. It is drawn into the artwork, and the licence is in
+  `design/fonts`. Headings inside the report use Franklin Gothic Medium and body text uses Segoe UI, so it renders on
+  any Windows machine.
+- Each sound has its own colour, checked for colour-blind separation and contrast with a palette validator. Text is
+  always in the ink colour, and the colour goes on the mark next to it.
+- `design/art.py` uses Pillow to draw the cover, the page backgrounds and the label stickers behind the A1 figures, from
+  the same data as the report.
 
 ## Rebuilding
 

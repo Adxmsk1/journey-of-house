@@ -1,6 +1,6 @@
 # runs the whole thing in order: (ingest) -> build_db -> check_data -> export_processed
 # ingest is skipped by default: the raw csvs are in the repo, and a fresh pull is ~2,900 requests (about two
-# hours without a discogs token, under an hour with one - set DISCOGS_TOKEN)
+# hours without a discogs token, under an hour with one: set DISCOGS_TOKEN)
 #   python scripts/run_pipeline.py            rebuild from data/raw
 #   python scripts/run_pipeline.py --ingest   pull fresh data from the api first
 

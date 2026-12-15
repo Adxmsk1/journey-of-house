@@ -8,7 +8,7 @@ function New-PageArt($Prefix, $ReportDir, $Png) {
     New-Image "${Prefix}_art" @(0, 0, 1280, 720) $item 'Fill'
 }
 
-# a button that jumps to another page - used for the tracklist on the sleeve and the 'back to the sleeve' link
+# a button that jumps to another page: used for the tracklist on the sleeve and the 'back to the sleeve' link
 function New-NavButton {
     param($Name, [int[]]$Pos, $Text, $TargetPage, $FontSize = 14, $Color = $C.Ink, $FontFamily = $Style.HeadFont, $HoverColor = $C.Accent, $Align = 'left')
     $default = @{ id = 'default' }

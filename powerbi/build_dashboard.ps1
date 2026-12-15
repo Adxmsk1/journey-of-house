@@ -1,4 +1,4 @@
-# The Journey of House - adds the measures to the model and writes the report pages.
+# The Journey of House: adds the measures to the model and writes the report pages.
 # safe to re-run. afterwards run scripts/powerbi_tools/save_with_data.ps1 so it opens with data
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\..\scripts\powerbi_tools\pbir.ps1"
@@ -13,15 +13,15 @@ $art = Join-Path $PSScriptRoot 'design\out'
 $C.Paper = '#E8E8E2'; $C.White = '#FBFBF9'; $C.Ink = '#1C1C1E'; $C.Muted = '#6E6E6C'; $C.Rule = '#D6D6D0'
 $C.Accent = '#2541B2'; $C.Red = '#D7322B'
 $Style.Font = 'Segoe UI'; $Style.HeadFont = 'Franklin Gothic Medium'; $Style.CardFont = 'Franklin Gothic Medium'; $Style.Radius = 0
-# style colours, in legend order - checked with the dataviz skill's palette validator (adjacent pairs)
+# style colours, in legend order: checked with the dataviz skill's palette validator (adjacent pairs)
 $StyleColours = [ordered]@{
     'Tech House' = '#E0402E'; 'Deep House' = '#138A72'; 'Minimal' = '#E3A21A'; 'Progressive House' = '#8E44AD'
     'Nu-Disco' = '#E2669E'; 'Electro House' = '#4FA3E0'; 'UK Garage' = '#2541B2'; 'Other' = '#B9B9B3'; 'House' = '#5E5E62'; 'No style tag' = '#D9D9D4'
 }
 $Tracks = @(
-    @('A1', 'The sound keeps moving', 'p1_sound'), @('A2', 'Every scene has its own groove', 'p2_scenes'),
-    @('A3', 'Pressed to wax', 'p3_vinyl'), @('B1', 'Who moves where', 'p4_moves'),
-    @('B2', 'The labels', 'p5_labels'), @('B3', 'Run-out groove', 'p6_runout')
+    @('A1', 'How the sound has changed', 'p1_sound'), @('A2', 'Sounds by country', 'p2_scenes'),
+    @('A3', 'House on vinyl', 'p3_vinyl'), @('B1', 'Who moves where', 'p4_moves'),
+    @('B2', 'The labels', 'p5_labels'), @('B3', 'Findings and method', 'p6_runout')
 )
 $src = 'Source: Discogs database (api.discogs.com), every release on the 17 labels plus all vinyl and style counts for house, 2010 to November 2026.'
 
@@ -142,7 +142,7 @@ $v += New-TextBox "${p}_read" @(940, 452, 316, 120) @(
     (Para @(Run 'How to read the record' 12 $C.Ink -Head))
     (Para @(Run $read 9 $C.Ink))
 )
-# legend in two columns of four - a coloured mark beside ink text
+# legend in two columns of four, with a coloured mark beside ink text
 $names = @('Tech House', 'Deep House', 'Minimal', 'Progressive House', 'Nu-Disco', 'Electro House', 'UK Garage', 'Other')
 for ($col = 0; $col -lt 2; $col++) {
     $lines = @()
@@ -156,7 +156,7 @@ $pages += @{ Name = 'p0_sleeve'; DisplayName = 'Sleeve'; Visuals = $v }
 $p = 'p1'; $script:Z = 0
 $v = @(New-PageArt $p $rpt (Join-Path $art 'page_A1.png'))
 $v += Track-Nav $p $Tracks 'p1_sound'
-$v += Page-Frame $p 'House has never stood still. Tech house ruled 2010, deep house took over within a few years, electro house faded with the EDM boom, and disco came back.' $src
+$v += Page-Frame $p 'The mix of house styles has changed a lot since 2010. Tech house led in 2010 and deep house overtook it within a few years, while electro house faded after the EDM boom and disco came back.' $src
 $v += New-Visual "${p}_mix" 'hundredPercentStackedColumnChart' @(96, 136, 800, 420) `
     -Query @{
         Category = (Role (Proj (Col 'dim_year' 'year') 'Year'))
@@ -177,7 +177,7 @@ for ($i = 0; $i -lt $stickers.Count; $i++) {
     $v += New-TextBox "${p}_stk_name$i" @(1084, ($y + 22), 172, 24) @(Para @(Run $s[1] 13 $C.Ink -Head))
     $v += New-TextMeasure "${p}_stk_line$i" @(1078, ($y + 48), 178, 90) $sy "$($s[0]) Line" 9
 }
-$pages += @{ Name = 'p1_sound'; DisplayName = 'A1 The sound keeps moving'; Visuals = $v }
+$pages += @{ Name = 'p1_sound'; DisplayName = 'A1 How the sound has changed'; Visuals = $v }
 
 # --- A2 the scenes
 $p = 'p2'; $script:Z = 0
@@ -210,21 +210,21 @@ $v += New-TextBox "${p}_story" @(956, 136, 300, 540) @(
     (Para @(Run 'Reading the accents' 13 $C.Ink -Head))
     (Para @(Run 'Each sound''s share of a country''s house records, divided by its share across all twelve countries. 1.0x means the same as everywhere else; 3.0x means three times as common.' 9 $C.Ink))
     (Para @(Run ' ' 6))
-    (Para @(Run 'Romania''s records lean on minimal more than three times as much as the twelve countries overall: the Bucharest sound of Rhadoo, Raresh and Petre Inspirescu. Colombia leans the same way.' 9 $C.Ink))
+    (Para @(Run 'Minimal is more than three times as common in Romania''s records as across the twelve countries overall (the Bucharest sound of Rhadoo, Raresh and Petre Inspirescu), and Colombia''s records lean the same way.' 9 $C.Ink))
     (Para @(Run ' ' 4))
-    (Para @(Run 'The UK is garage country, Brazil is tech house, the Netherlands still carries the electro and big-room sound, and Spain leans progressive.' 9 $C.Ink))
+    (Para @(Run 'UK garage is unusually common in the UK, as are tech house in Brazil, electro and big-room house in the Netherlands and progressive house in Spain.' 9 $C.Ink))
     (Para @(Run ' ' 4))
     (Para @(Run 'South Africa''s deep and tribal tags are where Afro house lives: Discogs has no Afro house style of its own.' 9 $C.Ink))
     (Para @(Run ' ' 4))
     (Para @(Run 'Only sounds with at least 200 releases in a country are ranked.' 8.5 $C.Muted))
 ) -Panel
-$pages += @{ Name = 'p2_scenes'; DisplayName = 'A2 Every scene has its own groove'; Visuals = $v }
+$pages += @{ Name = 'p2_scenes'; DisplayName = 'A2 Sounds by country'; Visuals = $v }
 
 # --- A3 vinyl
 $p = 'p3'; $script:Z = 0
 $v = @(New-PageArt $p $rpt (Join-Path $art 'page_A3.png'))
 $v += Track-Nav $p $Tracks 'p3_vinyl'
-$v += Page-Frame $p 'Every house record pressed to vinyl since 2010. Whatever is driving the wider vinyl revival, it is not more new house records: fewer get pressed, more of them are reissues, and the labels doing the pressing have changed.' $src
+$v += Page-Frame $p 'Every house record pressed to vinyl since 2010. The wider vinyl revival has not brought more new house records. Fewer are pressed than in the 2010s, more of them are reissues and the labels doing most of the pressing have changed.' $src
 $v += New-Visual "${p}_peryear" 'clusteredColumnChart' @(96, 136, 560, 250) `
     -Query @{ Category = (Role (Proj (Col 'dim_year' 'year') 'Year')); Y = (Role (Proj (Meas $vy 'Vinyl Records') 'Vinyl records')) } `
     -Sort @{ field = (Col 'dim_year' 'year'); direction = 'Ascending' } `
@@ -248,7 +248,7 @@ $v += New-Visual "${p}_labels" 'clusteredBarChart' @(676, 172, 580, 296) `
         dataPoint = @(PropsSel @{ fill = (Solid $C.Accent) } (AllPoints))
         labels    = (Props @{ show = (L $true); color = (Solid $C.Ink); fontSize = (L 8D) })
     }) `
-    -Container @{ title = (Panel-Title 'Who presses the most house vinyl: top 10 labels') }
+    -Container @{ title = (Panel-Title 'The 10 labels pressing the most house vinyl') }
 $v += New-Visual "${p}_brands" 'clusteredColumnChart' @(676, 478, 580, 200) `
     -Query @{ Category = (Role (Proj (Col $db 'brand') 'Label')); Y = (Role (Proj (Meas $bt 'Vinyl Share') 'Records with a vinyl pressing')) } `
     -Sort @{ field = (Meas $bt 'Vinyl Share'); direction = 'Descending' } `
@@ -256,14 +256,14 @@ $v += New-Visual "${p}_brands" 'clusteredColumnChart' @(676, 478, 580, 200) `
         dataPoint = @(PropsSel @{ fill = (Solid $C.Ink) } (AllPoints))
         labels    = (Props @{ show = (L $true); color = (Solid $C.Ink); fontSize = (L 7D) })
     }) `
-    -Container @{ title = (Panel-Title 'How the 17 labels release: share of records since 2010 with a vinyl pressing') }
-$pages += @{ Name = 'p3_vinyl'; DisplayName = 'A3 Pressed to wax'; Visuals = $v }
+    -Container @{ title = (Panel-Title 'Share of each label's records since 2010 with a vinyl pressing') }
+$pages += @{ Name = 'p3_vinyl'; DisplayName = 'A3 House on vinyl'; Visuals = $v }
 
 # --- B1 moves
 $p = 'p4'; $script:Z = 0
 $v = @(New-PageArt $p $rpt (Join-Path $art 'page_B1.png'))
 $v += Track-Nav $p $Tracks 'p4_moves'
-$v += Page-Frame $p 'The scene is a small world: most of these labels share artists, and a new wave is already moving between them.' $src
+$v += Page-Frame $p 'Most of these labels share artists, and a group of newer artists is already releasing across several of them.' $src
 $v += New-Visual "${p}_pairs" 'clusteredBarChart' @(96, 136, 560, 540) `
     -Query @{ Category = (Role (Proj (Col 'fact_brand_pairs' 'pair') 'Labels')); Y = (Role (Proj (Meas 'fact_brand_pairs' 'Pair Artists') 'Artists on both')) } `
     -Filters @(FilterRange 'top' 'fact_brand_pairs' 'pair_rank' $null 10) `
@@ -272,7 +272,7 @@ $v += New-Visual "${p}_pairs" 'clusteredBarChart' @(96, 136, 560, 540) `
         dataPoint = @(PropsSel @{ fill = (Solid $C.Accent) } (AllPoints))
         labels    = (Props @{ show = (L $true); color = (Solid $C.Ink); fontSize = (L 9D) })
     }) `
-    -Container @{ title = (Panel-Title 'The ten closest pairs: artists who have released on both labels') }
+    -Container @{ title = (Panel-Title 'The ten label pairs sharing the most artists') }
 $v += New-Visual "${p}_spring" 'clusteredBarChart' @(676, 136, 580, 260) `
     -Query @{ Category = (Role (Proj (Col $db 'brand') 'Brand')); Y = (Role (Proj (Meas $db 'Went On') 'Artists')) } `
     -Sort @{ field = (Meas $db 'Went On'); direction = 'Descending' } `
@@ -280,7 +280,7 @@ $v += New-Visual "${p}_spring" 'clusteredBarChart' @(676, 136, 580, 260) `
         dataPoint = @(PropsSel @{ fill = (Solid $C.Accent) } (AllPoints))
         labels    = (Props @{ show = (L $true); color = (Solid $C.Ink); fontSize = (L 8D) })
     }) `
-    -Container @{ title = (Panel-Title 'Springboards: artists who started here, then moved on') }
+    -Container @{ title = (Panel-Title 'Labels where artists started before moving on') }
 $v += New-Visual "${p}_travel" 'tableEx' @(676, 406, 580, 270) `
     -Query @{ Values = (Role @((Proj (Col 'dim_artist' 'artist') 'Artist'), (Proj (Col 'dim_artist' 'brands') 'Labels'), (Proj (Col 'dim_artist' 'route') 'In the order they joined'))) } `
     -Filters @((FilterRange 'two' 'dim_artist' 'brands' 2 $null), (FilterRange 'new' 'dim_artist' 'first_year' 2023 $null)) `
@@ -291,14 +291,14 @@ $v += New-Visual "${p}_travel" 'tableEx' @(676, 406, 580, 270) `
         grid          = (Props @{ gridHorizontal = (L $true); gridHorizontalColor = (Solid $C.Rule); gridVertical = (L $false); rowPadding = (L 3D) })
         columnWidth   = @((PropsSel @{ value = (L 110D) } (MetaSel 'dim_artist' 'artist')), (PropsSel @{ value = (L 46D) } (MetaSel 'dim_artist' 'brands')), (PropsSel @{ value = (L 384D) } (MetaSel 'dim_artist' 'route')))
     } `
-    -Container @{ title = (Panel-Title 'Ones to watch: first record on these labels since 2023, already on two or more') }
+    -Container @{ title = (Panel-Title 'Artists whose first record on these labels was in 2023 or later and who are already on two or more') }
 $pages += @{ Name = 'p4_moves'; DisplayName = 'B1 Who moves where'; Visuals = $v }
 
 # --- B2 labels
 $p = 'p5'; $script:Z = 0
 $v = @(New-PageArt $p $rpt (Join-Path $art 'page_B2.png'))
 $v += Track-Nav $p $Tracks 'p5_labels'
-$v += Page-Frame $p 'Seventeen labels, one at a time. Pick one from the crate for its records, its sound, where its artists went next, and the records collectors want most (many wants per copy owned can mean a repress is overdue).' $src
+$v += Page-Frame $p 'Pick a label from the crate to see its records, its sound, where its artists went next and the records collectors want most (a high number of wants per copy owned can mean a repress is overdue).' $src
 $v += New-TileSlicer "${p}_crate" @(96, 136, 180, 540) $db 'brand' @('Defected') -Single -Vertical
 $cards = @(@($bt, 'Titles', 'Records since 2010'), @($bt, 'Vinyl Share', 'With a vinyl pressing'), @($ab, 'Artists', 'Artists on the label'), @($db, 'Launch Rate', 'Debut artists who went on'))
 for ($i = 0; $i -lt $cards.Count; $i++) {
@@ -338,7 +338,7 @@ $v += New-Visual "${p}_wanted" 'tableEx' @(916, 456, 340, 220) `
         total         = (Props @{ totals = (L $false) })
         columnWidth   = @((PropsSel @{ value = (L 100D) } (MetaSel $bt 'artist_credit')), (PropsSel @{ value = (L 108D) } (MetaSel $bt 'title')), (PropsSel @{ value = (L 46D) } (MetaSel $bt 'Wants')), (PropsSel @{ value = (L 52D) } (MetaSel $bt 'Wants per Copy')))
     } `
-    -Container @{ title = (Panel-Title 'Most wanted on wax') }
+    -Container @{ title = (Panel-Title 'Most wanted on vinyl') }
 $pages += @{ Name = 'p5_labels'; DisplayName = 'B2 The labels'; Visuals = $v }
 
 # --- B3 run-out groove
@@ -354,13 +354,13 @@ Add-ToTable $def $db @(@{ Name = 'Hot Creations Launch'; Format = '0%'; Expr = '
 $p = 'p6'; $script:Z = 0
 $v = @(New-PageArt $p $rpt (Join-Path $art 'page_B3.png'))
 $v += Track-Nav $p $Tracks 'p6_runout'
-$v += Page-Frame $p 'What seventeen years of records say, and how far to trust them.' $src
+$v += Page-Frame $p 'The main findings from seventeen years of records, and the limits of the data.' $src
 $findings = @(
-    @($sy, 'Crossing Year', 'The sound keeps moving', 'The year deep house overtook tech house. It still leads; electro house faded with the EDM boom, nu-disco came back from almost nothing and UK garage is climbing.'),
-    @($sc, 'Romania Minimal', 'Every scene has an accent', 'How much more often Romania''s records are minimal than across the twelve countries. Colombia leans the same way, the UK is garage, Brazil tech house, South Africa deep and tribal.'),
-    @($vy, 'Reissue Share 2025', 'House vinyl got older, not bigger', 'Of house vinyl in 2025 was a reissue or repress, up from 2% in 2010. Fewer new house records are pressed than in the 2010s, and white labels have all but gone.'),
-    @($bt, 'Keinemusik Vinyl', 'Labels release in very different ways', 'Of Keinemusik''s records came out on vinyl. Crosstown Rebels and Hot Creations press most of theirs too; Solid Grooves, Repopulate Mars and neXup are almost all digital.'),
-    @($db, 'Hot Creations Launch', 'The scene is a small world', 'Of the artists who started on Hot Creations went on to another of the 17 labels, the highest rate of any. Most of these labels share artists; Defected and Toolroom share the most.')
+    @($sy, 'Crossing Year', 'Deep house overtook tech house', 'The year deep house overtook tech house. It still leads, while electro house faded after the EDM boom, nu-disco came back from almost nothing and UK garage is growing.'),
+    @($sc, 'Romania Minimal', 'Each country has its own mix of sounds', 'How much more often Romania''s records are minimal than across the twelve countries. Colombia leans the same way, and the UK leans to garage, Brazil to tech house and South Africa to deep and tribal house.'),
+    @($vy, 'Reissue Share 2025', 'More house vinyl is now reissued', 'Of house vinyl in 2025 was a reissue or repress, up from 2% in 2010. Fewer new house records are pressed than in the 2010s, and white labels have almost disappeared.'),
+    @($bt, 'Keinemusik Vinyl', 'Labels release in very different ways', 'Of Keinemusik''s records came out on vinyl. Crosstown Rebels and Hot Creations press most of theirs too, while Solid Grooves, Repopulate Mars and neXup are almost all digital.'),
+    @($db, 'Hot Creations Launch', 'Most of the labels share artists', 'Of the artists who started on Hot Creations went on to another of the 17 labels, the highest rate of any. Most of these labels share artists, and Defected and Toolroom share the most.')
 )
 for ($i = 0; $i -lt $findings.Count; $i++) {
     $f = $findings[$i]; $y = 136 + $i * 108
@@ -369,19 +369,19 @@ for ($i = 0; $i -lt $findings.Count; $i++) {
 }
 $method = @(
     (Para @(Run 'How it was made' 13 $C.Ink -Head))
-    (Para @(Run 'Every release on 17 house labels, every vinyl record tagged house, deep house, tech house or minimal from 2010 to 2026, and release counts by style, country and year, pulled once from the Discogs API in November 2026, then cleaned and modelled in DuckDB with SQL and checked before it reaches Power BI. The report reads that saved data; nothing here is live.' 9 $C.Ink))
+    (Para @(Run 'The data covers every release on 17 house labels, every vinyl record tagged house, deep house, tech house or minimal from 2010 to 2026, and release counts by style, country and year. It was pulled once from the Discogs API in November 2026, then cleaned, modelled in DuckDB with SQL and checked before it reaches Power BI, so nothing in the report is live.' 9 $C.Ink))
     (Para @(Run ' ' 6))
     (Para @(Run 'What to keep in mind' 13 $C.Ink -Head))
     (Para @(Run 'Discogs is built by collectors, so it is strongest on vinyl and on underground labels and weaker on digital-only releases. Shares are more reliable than raw counts, and the latest years fill in as people add records. Styles are what Discogs users tag, and Discogs has no Afro house style.' 9 $C.Ink))
     (Para @(Run ' ' 6))
     (Para @(Run ' ' 6))
     (Para @(Run 'Worth a look' 13 $C.Ink -Head))
-    (Para @(Run 'Ones to watch (B1): artists who arrived on these labels since 2023 and are already on two or more. Most wanted on wax (B2): each label''s records with the most collector demand, and how many people want each copy that exists.' 9 $C.Ink))
+    (Para @(Run 'The newer artists on B1 are those who arrived on these labels since 2023 and are already on two or more. The most wanted records on B2 are each label''s records with the most collector demand, with how many people want each copy that exists.' 9 $C.Ink))
     (Para @(Run ' ' 6))
     (Para @(Run 'Music On, Marco Carola''s party, has no record label on Discogs, so it is not one of the 17.' 9 $C.Muted))
 )
 $v += New-TextBox "${p}_method" @(796, 136, 460, 540) $method -Panel
-$pages += @{ Name = 'p6_runout'; DisplayName = 'B3 Run-out groove'; Visuals = $v }
+$pages += @{ Name = 'p6_runout'; DisplayName = 'B3 Findings and method'; Visuals = $v }
 
 Write-Report $rpt $pages 'p0_sleeve'
 "wrote $($pages.Count) pages"

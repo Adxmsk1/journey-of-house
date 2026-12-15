@@ -1,4 +1,4 @@
-# splitting artist credits - the part of the project most likely to quietly go wrong
+# splitting artist credits, the part of the project most likely to go wrong without anyone noticing
 
 from artists import clean, find_acts, split_credit
 

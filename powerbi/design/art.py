@@ -17,7 +17,7 @@ FONTS = HERE / "fonts"
 S = 2  # drawing scale
 W, H = 1280 * S, 720 * S
 
-# tokens - kept in step with powerbi/build_dashboard.ps1
+# tokens: kept in step with powerbi/build_dashboard.ps1
 PAPER = (232, 232, 226)      # inner-sleeve paper
 SLEEVE = (248, 248, 245)     # white label sleeve
 VINYL = (24, 24, 26)
@@ -150,7 +150,7 @@ def cover(years, shares, path: Path):
 
 def page(code: str, side: str, title: str, path: Path, stickers=()):
     # paper, a record-spine strip down the left with the track code in stencil, and the page title.
-    # stickers: (x, y, diameter, ring colour) in power bi pixels - round centre labels that the page's stat cards sit on
+    # stickers: (x, y, diameter, ring colour) in power bi pixels, for the round centre labels that the page's stat cards sit on
     img = paper().convert("RGBA")
     d = ImageDraw.Draw(img)
     spine_w = 72 * S
@@ -210,14 +210,14 @@ def main():
     cover(years, shares, OUT / "cover.png")
     # titles and sticker positions are kept in step with powerbi/build_dashboard.ps1
     pages = [
-        ("A1", "SIDE A", "The sound keeps moving",
+        ("A1", "SIDE A", "How the sound has changed",
          [(918, 132, 150, STYLE_COLOURS["Deep House"]), (918, 300, 150, STYLE_COLOURS["Electro House"]),
           (918, 468, 150, STYLE_COLOURS["Nu-Disco"])]),
-        ("A2", "SIDE A", "Every scene has its own groove", []),
-        ("A3", "SIDE A", "Pressed to wax", []),
+        ("A2", "SIDE A", "Sounds by country", []),
+        ("A3", "SIDE A", "House on vinyl", []),
         ("B1", "SIDE B", "Who moves where", []),
         ("B2", "SIDE B", "The labels", []),
-        ("B3", "SIDE B", "Run-out groove", []),
+        ("B3", "SIDE B", "Findings and method", []),
     ]
     for code, side, title, stickers in pages:
         page(code, side, title, OUT / f"page_{code}.png", stickers)
