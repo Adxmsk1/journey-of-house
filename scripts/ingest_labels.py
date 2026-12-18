@@ -1,6 +1,3 @@
-# every release on each brand's discogs labels -> data/raw/label_releases.csv
-# the label's own release list says which records belong to it; a search on the label name adds the styles,
-# country and collector counts (have/want), joined on the release id
 
 import pandas as pd
 
@@ -51,7 +48,7 @@ def main():
             rows += cat
     df = pd.DataFrame(rows).drop_duplicates(["release_id", "label_id"])
     cols = ["year", "master_id", "have", "want"]
-    df[cols] = df[cols].astype("Int64")  # whole numbers, blanks stay blank
+    df[cols] = df[cols].astype("Int64")
     df.to_csv("data/raw/label_releases.csv", index=False)
     print(f"\n{len(df):,} label releases")
 

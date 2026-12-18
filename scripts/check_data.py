@@ -1,5 +1,3 @@
-# runs each check in sql/04_checks.sql against house.duckdb. a check passes if its query returns no rows.
-# exits with 1 if anything fails, so run_pipeline.py stops before exporting bad data
 
 import re
 import sys

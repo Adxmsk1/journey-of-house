@@ -1,19 +1,14 @@
-# extra pbir helpers for this report, on top of pbir.ps1: page artwork, tracklist navigation buttons,
-# tile slicers, a heatmap matrix and series colours by value
 
-# full-bleed artwork as the bottom layer of a page
 function New-PageArt($Prefix, $ReportDir, $Png) {
     $item = Split-Path $Png -Leaf
     Add-ReportImage $ReportDir $Png $item
     New-Image "${Prefix}_art" @(0, 0, 1280, 720) $item 'Fill'
 }
 
-# a button that jumps to another page: used for the tracklist on the sleeve and the 'back to the sleeve' link
 function New-NavButton {
     param($Name, [int[]]$Pos, $Text, $TargetPage, $FontSize = 14, $Color = $C.Ink, $FontFamily = $Style.HeadFont, $HoverColor = $C.Accent, $Align = 'left')
     $default = @{ id = 'default' }
     $hover = @{ id = 'hover' }
-    # show flags go in their own entry with no state selector; looks go on the default/hover states
     $v = New-Visual -Name $Name -Type 'actionButton' -Pos $Pos -NoBackground -NoPadding `
         -Objects @{
             icon    = @(@{ properties = @{ show = (L $false) } })
@@ -29,7 +24,6 @@ function New-NavButton {
     $v
 }
 
-# slicer drawn as a row (or grid) of tiles instead of a dropdown
 function New-TileSlicer {
     param($Name, [int[]]$Pos, $Table, $Column, $Selected, [switch]$Single, [switch]$Vertical, $FontSize = 10)
     $objects = @{
@@ -47,7 +41,6 @@ function New-TileSlicer {
         -Container @{ padding = (Props @{ top = (L 0D); bottom = (L 0D); left = (L 0D); right = (L 0D) }) }
 }
 
-# matrix with each cell's background coloured by a measure that returns a hex code
 function New-HeatMatrix {
     param($Name, [int[]]$Pos, $RowTable, $RowCol, $ColTable, $ColCol, $ValTable, $ValMeasure, $ColourMeasure, $FontColourMeasure, $Title, $RowPadding = 4)
     $values = @{ fontSize = (L 9D); fontColor = (Solid $C.Ink); backColorPrimary = (Solid $C.White); backColorSecondary = (Solid $C.White) }
@@ -69,17 +62,14 @@ function New-HeatMatrix {
         -Container @{ title = (Title $Title) }
 }
 
-# series colours keyed on a column's values, e.g. style -> colour
 function Series-Colours($Table, $Column, [System.Collections.IDictionary]$Map) {
     @($Map.Keys | ForEach-Object { PropsSel @{ fill = (Solid $Map[$_]) } (ValueSel $Table $Column $_) })
 }
 
-# panel title in the heading font
 function Panel-Title($text) {
     Props @{ show = (L $true); text = (L $text); fontColor = (Solid $C.Ink); fontSize = (L 12D); bold = (L $false); fontFamily = (L $Style.HeadFont) }
 }
 
-# the six track codes along the top of every page, current one in stamp blue
 function Track-Nav($Prefix, [object[]]$Tracks, $Current) {
     $out = @()
     for ($i = 0; $i -lt $Tracks.Count; $i++) {
@@ -90,7 +80,6 @@ function Track-Nav($Prefix, [object[]]$Tracks, $Current) {
     $out
 }
 
-# standfirst under the title, source line and the way back to the sleeve along the bottom
 function Page-Frame($Prefix, $Standfirst, $Source) {
     @(
         (New-TextBox "${Prefix}_stand" @(96, 86, 880, 44) @(Para @(Run $Standfirst 11 $C.Ink)))

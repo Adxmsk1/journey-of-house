@@ -1,7 +1,3 @@
-# writes the power bi project (pbip / tmdl) from data/processed.
-# column types come from the csvs; each table gets a normal Source -> headers -> types query.
-# the csv paths in the model are absolute, so pass the folder power bi will read from when it isn't this one:
-#   python scripts/generate_pbip.py "C:\\Projects\\journey-of-house\\data\\processed"
 
 import sys
 import uuid
@@ -31,10 +27,8 @@ RELATIONSHIPS = [
     ("fact_artist_moves", "from_brand", "dim_brand", "brand"),
 ]
 
-# columns shown in a set order rather than alphabetically (legend order for the styles)
 SORT_BY = {("dim_style", "style_group"): "sort_order", ("fact_brand_links", "other_code"): "other_brand"}
 
-# the report's measures are added by powerbi/build_dashboard.ps1; these are the plain building blocks
 MEASURES = {
     "fact_brand_titles": [("Titles", "COUNTROWS(fact_brand_titles)", "#,0")],
     "fact_vinyl": [("Vinyl Records", "COUNTROWS(fact_vinyl)", "#,0")],
@@ -46,7 +40,6 @@ def guid() -> str:
 
 
 def infer_columns(csv_path: Path) -> list[tuple[str, str]]:
-    # read types off the csv. use pandas' is_* checks: pandas 3 calls dates datetime64[us] so string matching broke
     df = pd.read_csv(csv_path, nrows=500)
     for col in df.columns:
         if col.endswith("_date") or col == "date":
@@ -73,7 +66,6 @@ def m_source(csv_name: str, columns: list[tuple[str, str]]) -> str:
                   "boolean": "type logical", "dateTime": "type date"}
     type_pairs = ", ".join(f'{{"{c}", {m_type_map[t]}}}' for c, t in columns)
     return (
-        # M has to be indented further than 'source =' or TMDL throws 'invalid indentation'
         "\t\t\t\tlet\n"
         f'\t\t\t\t    Source = Csv.Document(File.Contents("{DATA_DIR}\\{csv_name}"), '
         '[Delimiter=",", Columns=' + str(len(columns)) + ', Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n'
@@ -184,7 +176,6 @@ def main():
         rel_lines.append("")
     write_file(sm_dir / "definition" / "relationships.tmdl", "\n".join(rel_lines))
 
-    # empty report shell: powerbi/build_dashboard.ps1 fills in the pages
     write_file(rpt_dir / ".platform", f"""{{
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {{

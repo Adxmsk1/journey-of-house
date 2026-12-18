@@ -1,4 +1,3 @@
-# scripting power bi desktop: open a pbip, query its local analysis services engine, screenshot the window
 
 $PbiExe = 'C:\Program Files\Microsoft Power BI Desktop\bin\PBIDesktop.exe'
 $WsRoot = "$env:LOCALAPPDATA\Microsoft\Power BI Desktop\AnalysisServicesWorkspaces"
@@ -52,7 +51,6 @@ function Start-Pbi($Pbip, [int]$TimeoutSec = 240) {
         }
     }
     if (-not $port) { throw "Power BI engine did not start within $TimeoutSec s" }
-    # wait until the model has been deployed into the engine
     while ((Get-Date) -lt $deadline) {
         try {
             $n = @(Invoke-Dax $port 'select [ID] from $SYSTEM.TMSCHEMA_TABLES').Count
@@ -118,7 +116,6 @@ function Save-PbiShots($ProcId, $OutPrefix) {
     }
 }
 
-# crop the page out of the window grab by finding the page background colour
 function Save-CanvasCrop($Shot, $Out, $BgHex = '#FAF7F0', $Rect) {
     $bg = [System.Drawing.ColorTranslator]::FromHtml($BgHex)
     $bmp = [System.Drawing.Bitmap]::FromFile($Shot)
@@ -136,7 +133,6 @@ function Save-CanvasCrop($Shot, $Out, $BgHex = '#FAF7F0', $Rect) {
     if (-not $xs -or -not $ys) { $bmp.Dispose(); throw "Canvas background not found in $Shot" }
     $l = ($xs | Measure-Object -Minimum).Minimum; $r = ($xs | Measure-Object -Maximum).Maximum
     $t = ($ys | Measure-Object -Minimum).Minimum; $b = ($ys | Measure-Object -Maximum).Maximum
-    # page is 16:9. the left edge is a black spine, not background colour, so work it out from the height
     $hgt = $b - $t + 1; $wid = [int][Math]::Round($hgt * 1280 / 720)
     $l = [Math]::Max(0, $r + 1 - $wid)
     $rect = New-Object System.Drawing.Rectangle $l, $t, $wid, $hgt

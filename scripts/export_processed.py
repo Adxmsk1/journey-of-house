@@ -1,5 +1,3 @@
-# star schema out of house.duckdb into data/processed: the csvs power bi loads.
-# every query has an order by so re-running gives identical files (and a clean git diff)
 
 from pathlib import Path
 
@@ -9,8 +7,6 @@ import pandas as pd
 DB_PATH = Path("house.duckdb")
 OUT_DIR = Path("data/processed")
 
-# styles named in the report, in legend order (colours match powerbi/design/art.py and passed the dataviz skill's
-# palette checks for adjacent series). plain 'House' is a neutral grey; acid, garage and tribal house fold into Other
 STYLES = [("Tech House", "#E0402E"), ("Deep House", "#138A72"), ("Minimal", "#E3A21A"), ("Progressive House", "#8E44AD"),
           ("Nu-Disco", "#E2669E"), ("Electro House", "#4FA3E0"), ("UK Garage", "#2541B2"), ("Other", "#B9B9B3"),
           ("House", "#5E5E62")]

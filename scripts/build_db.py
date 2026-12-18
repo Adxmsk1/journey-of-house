@@ -1,4 +1,3 @@
-# raw csvs -> house.duckdb, then sql/01_schema.sql on top. re-run whenever the raw data changes
 
 import sys
 from pathlib import Path
@@ -12,7 +11,6 @@ from config import BRANDS, CODES  # noqa: E402
 
 DB_PATH = Path("house.duckdb")
 SQL_FILES = [Path("sql/01_schema.sql"), Path("sql/02_artists.sql")]
-# column types spelled out, so an empty or partial file still loads with the right types
 RAW_TABLES = {
     "label_releases": {"release_id": "BIGINT", "label_id": "BIGINT", "catno": "VARCHAR", "artist": "VARCHAR",
                        "title": "VARCHAR", "year": "INTEGER", "format_text": "VARCHAR", "brand": "VARCHAR",
@@ -34,20 +32,16 @@ def main():
         con.execute(f"create or replace table {t} as select * from read_csv('data/raw/{t}.csv', header = true, columns = {types})")
     brands = pd.DataFrame([{"brand": b, "code": CODES[b], "home": home, "scene": scene, "discogs_label_ids": "|".join(map(str, ids))}
                            for b, (home, scene, ids) in BRANDS.items()])
-    # registered under another name: on a rebuild 'select * from brands' would read the old table, not this frame
     con.register("brands_df", brands)
     con.execute("create or replace table brands as select * from brands_df")
     con.unregister("brands_df")
     con.execute(SQL_FILES[0].read_text(encoding="utf-8"))
 
-    # one row per artist per record, so collaborations count for everyone on them
     titles = con.execute("select brand, title_key, year, artist_credit from brand_titles").df()
     acts = find_acts(titles["artist_credit"].dropna().tolist())
     titles["artist"] = [split_credit(c, acts) if isinstance(c, str) else [] for c in titles["artist_credit"]]
     title_artists = (titles.explode("artist").dropna(subset=["artist"])
                      [["brand", "title_key", "year", "artist"]].reset_index(drop=True))
-    # the same artist is sometimes typed with different capitals ('The B.B.N' / 'The B.B.n'). power bi treats
-    # those as one name, so every spelling is mapped to the artist's most common one
     key = title_artists["artist"].str.lower()
     canonical = title_artists.groupby(key)["artist"].agg(lambda s: s.value_counts().index[0])
     title_artists["artist"] = key.map(canonical)

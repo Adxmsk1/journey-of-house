@@ -1,4 +1,3 @@
-# runs each named query in sql/03_analysis.sql (split on '-- @name:') and prints the results
 
 import re
 from pathlib import Path

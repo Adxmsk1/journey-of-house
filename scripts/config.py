@@ -1,8 +1,6 @@
-# the brands, styles and countries the project looks at. discogs label ids checked by hand against each label's page
 
-YEARS = range(2010, 2027)  # 2026 is the year so far
+YEARS = range(2010, 2027)
 
-# brand -> (home, scene, discogs label ids). a brand can be several discogs labels (sub-labels, renamed entities)
 BRANDS = {
     "Defected":           ("London", "UK house",         [98]),
     "Glitterbox":         ("London", "UK house",         [954868, 1212661]),
@@ -23,20 +21,16 @@ BRANDS = {
     "Repopulate Mars":    ("Los Angeles", "US",          [1000889]),
 }
 
-# short codes for column headers, like catalogue-number prefixes
 CODES = {"Defected": "DFT", "Glitterbox": "GBX", "Toolroom": "TLR", "Crosstown Rebels": "CRR", "Knee Deep In Sound": "KDS",
          "neXup": "NXP", "Solid Grooves": "SGR", "Hot Creations": "HOT", "CircoLoco": "CLC", "elrow Music": "ELR",
          "PIV": "PIV", "Keinemusik": "KMK", "Innervisions": "INV", "MoBlack": "MBK", "Cuttin' Headz": "CTH",
          "Dirtybird": "DRB", "Repopulate Mars": "RPM"}
 
-# discogs styles that make up house for this project. "Latin" and "African" only count alongside a house style
 HOUSE_STYLES = ["House", "Deep House", "Tech House", "Minimal", "Progressive House", "Tribal House",
                 "Garage House", "Acid House", "Afro / Cosmic", "Nu-Disco", "Electro House", "UK Garage"]
 
-# vinyl is pulled record by record for the core house styles (the rest are tiny on vinyl or not really house)
 VINYL_STYLES = ["House", "Deep House", "Tech House", "Minimal"]
 
-# styles counted by country, for where each sound lives
 REGION_STYLES = ["House", "Deep House", "Tech House", "Minimal", "Progressive House", "Tribal House",
                  "Nu-Disco", "Electro House", "UK Garage", "Garage House"]
 COUNTRIES = ["UK", "Germany", "Netherlands", "Spain", "Italy", "France", "Romania", "US", "Brazil",

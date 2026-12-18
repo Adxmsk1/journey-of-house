@@ -1,7 +1,3 @@
-# release counts from discogs search, one request each (the total comes back with the first page)
-#   style x year, all formats and vinyl only   -> how the sound changed and how much of it was pressed
-#   style x country x era                      -> where each sound lives
-# -> data/raw/style_counts.csv
 
 import pandas as pd
 
@@ -28,7 +24,6 @@ def main():
                              "format": "All", "releases": n})
         print(f"{style:18} by country done", flush=True)
 
-    # totals per country and era, all electronic music, to turn the counts above into shares
     for country in COUNTRIES:
         for era, years in ERAS.items():
             n = discogs.count(genre="Electronic", country=country, year=years)

@@ -1,5 +1,3 @@
-# small discogs api client: caches every response to data/raw/cache, keeps under the rate limit and retries.
-# works without a token (25 requests a minute). set DISCOGS_TOKEN to get 60 a minute.
 
 import hashlib
 import json
@@ -15,7 +13,7 @@ TOKEN = os.environ.get("DISCOGS_TOKEN")
 HEADERS = {"User-Agent": "JourneyOfHouse/1.0 +https://github.com/Adxmsk1"}
 if TOKEN:
     HEADERS["Authorization"] = f"Discogs token={TOKEN}"
-GAP = 1.05 if TOKEN else 2.45  # seconds between requests
+GAP = 1.05 if TOKEN else 2.45
 
 _last = 0.0
 
@@ -53,7 +51,6 @@ def get(path: str, **params) -> dict:
 
 
 def pages(path: str, key: str, **params):
-    # yields every item across the pages of a paged endpoint (search pages stop at 100)
     page = 1
     while True:
         data = get(path, page=page, per_page=100, **params)
@@ -66,6 +63,5 @@ def pages(path: str, key: str, **params):
 
 
 def count(**params) -> int:
-    # how many releases match a search, from one request
     data = get("database/search", type="release", per_page=1, **params)
     return int(data.get("pagination", {}).get("items", 0))

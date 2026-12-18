@@ -1,5 +1,3 @@
-# every vinyl release tagged with a core house style, 2010-2026 -> data/raw/vinyl_releases.csv
-# one search per style per year, paged. a record tagged with two styles comes back twice, so it's de-duplicated
 
 import pandas as pd
 
@@ -27,7 +25,7 @@ def main():
             print(f"{year} {style:12} {n:6,}", flush=True)
     df = pd.DataFrame(rows).drop_duplicates("release_id")
     cols = ["master_id", "have", "want"]
-    df[cols] = df[cols].astype("Int64")  # whole numbers, blanks stay blank
+    df[cols] = df[cols].astype("Int64")
     df.to_csv("data/raw/vinyl_releases.csv", index=False)
     print(f"\n{len(df):,} vinyl releases")
 

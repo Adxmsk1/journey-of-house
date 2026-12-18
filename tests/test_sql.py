@@ -1,4 +1,3 @@
-# sql/01_schema.sql, 02_artists.sql and 04_checks.sql against a few hand-made rows in an in-memory duckdb
 
 from pathlib import Path
 
@@ -11,7 +10,6 @@ import check_data
 @pytest.fixture
 def con():
     con = duckdb.connect()
-    # one record on two labels' worth of versions: a 12" and a download sharing master 500
     con.execute("""
         create table label_releases as select * from (values
             (1, 98, 'DFTD001', 'Walker & Royce', 'Rub It', 2018, '12"', 'Defected', 'Defected', 500, 'UK', 'Electronic', 'House|Tech House', 'Vinyl|12"', 40, 25),
@@ -54,7 +52,7 @@ def test_clean_name_and_vinyl_text(con):
 
 def test_versions_of_one_record_count_as_one_title(con):
     rows = con.execute("select title_key, on_vinyl, on_digital, versions from brand_titles where brand = 'Defected' order by title_key desc").fetchall()
-    assert rows[0] == (500, True, True, 2)   # the 12" and the download are one title
+    assert rows[0] == (500, True, True, 2)
     assert rows[1][1:] == (False, True, 1)
 
 
@@ -64,7 +62,6 @@ def test_white_labels_are_flagged(con):
 
 
 def test_style_index_compares_against_all_countries(con):
-    # minimal is 70 of 200 releases overall (35%); in romania it's 60% -> index 60/35
     idx = con.execute("select style_index from style_country where style = 'Minimal' and country = 'Romania'").fetchone()[0]
     assert idx == pytest.approx(0.60 / 0.35)
 

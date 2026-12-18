@@ -1,8 +1,3 @@
-# splitting discogs artist credits into artists.
-# 'A & B', 'A x B', 'A Feat. B' and 'A, B' are collaborations, but plenty of acts have '&' in the name
-# (Walker & Royce, Chus & Ceballos). an 'A & B' credit is taken to be one act when it turns up on two or more
-# records and neither A nor B ever releases on their own. acts are matched inside longer credits before anything
-# else is split, so 'Walker & Royce, Rybo' gives Walker & Royce and Rybo
 
 import re
 from collections import Counter
@@ -14,7 +9,6 @@ SKIP = {"Various", "Unknown Artist", "No Artist", "Not On Label"}
 
 
 def clean(name: str) -> str | None:
-    # discogs adds ' (2)' to tell same-named artists apart and '*' when an artist is credited under another name
     name = re.sub(r"\s*\(\d+\)", "", name or "").replace("*", "").strip(" ,")
     name = LEADING_JOIN.sub("", name).strip()
     return name or None
@@ -49,4 +43,4 @@ def split_credit(credit: str, acts: set[str]) -> list[str]:
             rest = re.sub(pattern, ", ", rest)
     parts = [clean(p) for p in SPLIT.split(rest)]
     out = found + [p for p in parts if p and p not in SKIP]
-    return list(dict.fromkeys(out))  # keep order, drop repeats
+    return list(dict.fromkeys(out))

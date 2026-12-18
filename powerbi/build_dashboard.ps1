@@ -1,5 +1,3 @@
-# The Journey of House: adds the measures to the model and writes the report pages.
-# safe to re-run. afterwards run scripts/powerbi_tools/save_with_data.ps1 so it opens with data
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\..\scripts\powerbi_tools\pbir.ps1"
 . "$PSScriptRoot\..\scripts\powerbi_tools\pbir_house.ps1"
@@ -9,11 +7,9 @@ $def = Join-Path $PSScriptRoot 'The Journey of House.SemanticModel\definition'
 $rpt = Join-Path $PSScriptRoot 'The Journey of House.Report'
 $art = Join-Path $PSScriptRoot 'design\out'
 
-# white-label test pressing: inner-sleeve paper, vinyl black, rubber-stamp blue and red (tokens match design/art.py)
 $C.Paper = '#E8E8E2'; $C.White = '#FBFBF9'; $C.Ink = '#1C1C1E'; $C.Muted = '#6E6E6C'; $C.Rule = '#D6D6D0'
 $C.Accent = '#2541B2'; $C.Red = '#D7322B'
 $Style.Font = 'Segoe UI'; $Style.HeadFont = 'Franklin Gothic Medium'; $Style.CardFont = 'Franklin Gothic Medium'; $Style.Radius = 0
-# style colours, in legend order: checked with the dataviz skill's palette validator (adjacent pairs)
 $StyleColours = [ordered]@{
     'Tech House' = '#E0402E'; 'Deep House' = '#138A72'; 'Minimal' = '#E3A21A'; 'Progressive House' = '#8E44AD'
     'Nu-Disco' = '#E2669E'; 'Electro House' = '#4FA3E0'; 'UK Garage' = '#2541B2'; 'Other' = '#B9B9B3'; 'House' = '#5E5E62'; 'No style tag' = '#D9D9D4'
@@ -25,7 +21,6 @@ $Tracks = @(
 )
 $src = 'Source: Discogs database (api.discogs.com), every release on the 17 labels plus all vinyl and style counts for house, 2010 to November 2026.'
 
-# ---------------------------------------------------------------- model
 $sy = 'fact_style_year'; $sc = 'fact_style_country'; $vy = 'fact_vinyl'; $vl = 'fact_vinyl_labels'
 $bt = 'fact_brand_titles'; $ab = 'fact_artist_brand'; $bl = 'fact_brand_links'; $am = 'fact_artist_moves'; $db = 'dim_brand'
 
@@ -34,7 +29,6 @@ Add-ToTable $def $sy @(
     @{ Name = 'Share 2010'; Expr = 'CALCULATE([Sub-style Share], dim_year[year] = 2010)'; Format = '0%' }
     @{ Name = 'Share 2025'; Expr = 'CALCULATE([Sub-style Share], dim_year[year] = 2025)'; Format = '0%' }
 )
-# the three label stickers on A1: each style's 2025 share, and a line on where it came from
 $stickers = @(@('Deep', 'Deep House', 'deep house'), @('Electro', 'Electro House', 'electro house'), @('Disco', 'Nu-Disco', 'nu-disco'))
 foreach ($s in $stickers) {
     Add-ToTable $def $sy @(
@@ -60,7 +54,6 @@ RETURN "Each column is one year's house records that carry a specific style, spl
 Add-ToTable $def $sc @(
     @{ Name = 'Style Index'; Expr = 'AVERAGE(fact_style_country[style_index])'; Format = '0.0"x"' }
     @{ Name = 'Style Share Here'; Expr = 'AVERAGE(fact_style_country[share])'; Format = '0%' }
-    # diverging: stamp blue where a sound is more common than across the 12 countries, red where it's rarer, paper in between
     @{ Name = 'Index Colour'; Format = $null; Expr = @'
 VAR v = [Style Index]
 RETURN SWITCH(TRUE(), ISBLANK(v), "#F1F1ED", v >= 3, "#132470", v >= 2, "#2541B2", v >= 1.4, "#6479D1", v >= 1.15, "#B6C0EA",
@@ -125,10 +118,8 @@ RETURN SWITCH(TRUE(), ISBLANK(v), "#F1F1ED", v >= 40, "#132470", v >= 25, "#2541
     @{ Name = 'Link Ink'; Expr = 'IF([Shared Artists] >= 12, "#FFFFFF", "#1C1C1E")'; Format = $null }
 )
 
-# ---------------------------------------------------------------- pages
 $pages = @()
 
-# --- sleeve
 $p = 'p0'; $script:Z = 0
 $v = @(New-PageArt $p $rpt (Join-Path $art 'cover.png'))
 $v += New-TextBox "${p}_tl_head" @(940, 120, 320, 30) @(Para @(Run 'Tracklist' 12 $C.Muted -Head))
@@ -142,7 +133,6 @@ $v += New-TextBox "${p}_read" @(940, 452, 316, 120) @(
     (Para @(Run 'How to read the record' 12 $C.Ink -Head))
     (Para @(Run $read 9 $C.Ink))
 )
-# legend in two columns of four, with a coloured mark beside ink text
 $names = @('Tech House', 'Deep House', 'Minimal', 'Progressive House', 'Nu-Disco', 'Electro House', 'UK Garage', 'Other')
 for ($col = 0; $col -lt 2; $col++) {
     $lines = @()
@@ -152,7 +142,6 @@ for ($col = 0; $col -lt 2; $col++) {
 $v += New-TextBox "${p}_credit" @(96, 690, 820, 20) @(Para @(Run 'A data project by Adam Corso. Built from the Discogs database with Python, DuckDB and SQL.' 8 $C.Muted))
 $pages += @{ Name = 'p0_sleeve'; DisplayName = 'Sleeve'; Visuals = $v }
 
-# --- A1 the sound
 $p = 'p1'; $script:Z = 0
 $v = @(New-PageArt $p $rpt (Join-Path $art 'page_A1.png'))
 $v += Track-Nav $p $Tracks 'p1_sound'
@@ -179,7 +168,6 @@ for ($i = 0; $i -lt $stickers.Count; $i++) {
 }
 $pages += @{ Name = 'p1_sound'; DisplayName = 'A1 How the sound has changed'; Visuals = $v }
 
-# --- A2 the scenes
 $p = 'p2'; $script:Z = 0
 $v = @(New-PageArt $p $rpt (Join-Path $art 'page_A2.png'))
 $v += Track-Nav $p $Tracks 'p2_scenes'
@@ -220,7 +208,6 @@ $v += New-TextBox "${p}_story" @(956, 136, 300, 540) @(
 ) -Panel
 $pages += @{ Name = 'p2_scenes'; DisplayName = 'A2 Sounds by country'; Visuals = $v }
 
-# --- A3 vinyl
 $p = 'p3'; $script:Z = 0
 $v = @(New-PageArt $p $rpt (Join-Path $art 'page_A3.png'))
 $v += Track-Nav $p $Tracks 'p3_vinyl'
@@ -259,7 +246,6 @@ $v += New-Visual "${p}_brands" 'clusteredColumnChart' @(676, 478, 580, 200) `
     -Container @{ title = (Panel-Title 'Share of each label's records since 2010 with a vinyl pressing') }
 $pages += @{ Name = 'p3_vinyl'; DisplayName = 'A3 House on vinyl'; Visuals = $v }
 
-# --- B1 moves
 $p = 'p4'; $script:Z = 0
 $v = @(New-PageArt $p $rpt (Join-Path $art 'page_B1.png'))
 $v += Track-Nav $p $Tracks 'p4_moves'
@@ -294,7 +280,6 @@ $v += New-Visual "${p}_travel" 'tableEx' @(676, 406, 580, 270) `
     -Container @{ title = (Panel-Title 'Artists whose first record on these labels was in 2023 or later and who are already on two or more') }
 $pages += @{ Name = 'p4_moves'; DisplayName = 'B1 Who moves where'; Visuals = $v }
 
-# --- B2 labels
 $p = 'p5'; $script:Z = 0
 $v = @(New-PageArt $p $rpt (Join-Path $art 'page_B2.png'))
 $v += Track-Nav $p $Tracks 'p5_labels'
@@ -302,7 +287,6 @@ $v += Page-Frame $p 'Pick a label from the crate to see its records, its sound, 
 $v += New-TileSlicer "${p}_crate" @(96, 136, 180, 540) $db 'brand' @('Defected') -Single -Vertical
 $cards = @(@($bt, 'Titles', 'Records since 2010'), @($bt, 'Vinyl Share', 'With a vinyl pressing'), @($ab, 'Artists', 'Artists on the label'), @($db, 'Launch Rate', 'Debut artists who went on'))
 for ($i = 0; $i -lt $cards.Count; $i++) {
-    # not $c: powershell names ignore case, so $c would overwrite the $C colour table
     $card = $cards[$i]; $x = 296 + $i * 245
     $v += New-Card "${p}_card$i" @($x, 136, 230, 82) $card[0] $card[1] $card[2] $C.Ink -ValueSize 24 -LabelSize 9
 }
@@ -341,7 +325,6 @@ $v += New-Visual "${p}_wanted" 'tableEx' @(916, 456, 340, 220) `
     -Container @{ title = (Panel-Title 'Most wanted on vinyl') }
 $pages += @{ Name = 'p5_labels'; DisplayName = 'B2 The labels'; Visuals = $v }
 
-# --- B3 run-out groove
 Add-ToTable $def $sy @(@{ Name = 'Crossing Year'; Format = '0'; Expr = @'
 MINX(FILTER(ALL(dim_year[year]),
     CALCULATE([Sub-style Share], dim_style[style_group] = "Deep House") > CALCULATE([Sub-style Share], dim_style[style_group] = "Tech House")), dim_year[year])
