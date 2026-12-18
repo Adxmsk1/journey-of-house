@@ -16,21 +16,12 @@ house styles.
   any Windows machine.
 - Each sound has its own colour, checked for colour-blind separation and contrast with a palette validator. Text is
   always in the ink colour, and the colour goes on the mark next to it.
-- `design/art.py` uses Pillow to draw the cover, the page backgrounds and the label stickers behind the A1 figures, from
-  the same data as the report.
+- The cover, the page backgrounds and the label stickers behind the A1 figures are images in `design/out`.
 
-## Rebuilding
+## Data source
 
-```
-python ..\scripts\generate_pbip.py "C:\path\to\journey-of-house\data\processed"
-python design\art.py
-powershell -ExecutionPolicy Bypass -File build_dashboard.ps1
-powershell -ExecutionPolicy Bypass -File ..\scripts\powerbi_tools\save_with_data.ps1 -PowerBiDir . -Name "The Journey of House"
-```
-
-`generate_pbip.py` writes the model from `data/processed` (the csv paths are absolute, so pass the folder Power BI will
-read from), `build_dashboard.ps1` adds the measures and writes the pages, and `save_with_data.ps1` refreshes and saves
-in Power BI Desktop so the data is cached in the project.
+The model loads the CSVs in `data/processed` by absolute path. If you move the folder, change the source under
+Transform data > Data source settings, then refresh.
 
 ## Model
 

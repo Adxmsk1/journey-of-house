@@ -86,7 +86,7 @@ Discogs API -> scripts/ingest_*.py -> data/raw/*.csv (every response cached in d
             -> scripts/build_db.py -> house.duckdb (raw tables + views from sql/01_schema.sql and 02_artists.sql)
             -> scripts/check_data.py (sql/04_checks.sql)
             -> scripts/export_processed.py -> data/processed/*.csv (star schema)
-            -> Power BI (powerbi/), artwork drawn by powerbi/design/art.py
+            -> Power BI (powerbi/)
 ```
 
 - `scripts/discogs.py` is a small client that caches every response, stays under the rate limit and backs off on 429s
@@ -95,8 +95,7 @@ Discogs API -> scripts/ingest_*.py -> data/raw/*.csv (every response cached in d
   out each style's share by year and its index by country. `sql/02_artists.sql` builds the artist network.
 - `sql/04_checks.sql` holds the data checks described below.
 - `sql/03_analysis.sql` holds the queries behind every finding, which `scripts/run_analysis.py` runs.
-- `powerbi/` is a Power BI project (PBIP) saved as text. `scripts/generate_pbip.py` writes the model and
-  `powerbi/build_dashboard.ps1` adds the DAX measures and writes the pages.
+- `powerbi/` is a Power BI project (PBIP) saved as text, so the model and its DAX measures can be read in git.
 
 ## Data quality and testing
 
@@ -135,9 +134,8 @@ views and the checks themselves, using a few hand-made rows in an in-memory Duck
 - Tables went stale on a rebuild. DuckDB's `select * from df` reads a Python DataFrame unless a table with the same name
   already exists, in which case it reads the old table without any warning. Registering the frames under their own
   names fixed it.
-- Building the report in code took some trial and error. Bar colours from a measure, tile slicers and navigation buttons
-  all needed their PBIR JSON worked out and then checked by opening the report in Power BI Desktop, and I built a ribbon
-  chart and two heatmaps before replacing them with simpler charts that were easier to read.
+- Some of the visuals took a few attempts. I built a ribbon chart and two heatmaps before replacing them with simpler
+  charts that were easier to read.
 
 ## What I'd change or add next
 
@@ -156,7 +154,6 @@ python scripts/run_pipeline.py            # build the database from data/raw, ch
 python scripts/run_pipeline.py --ingest   # same, but download everything from Discogs again first (about two hours)
 pytest                                    # unit tests
 python scripts/run_analysis.py            # print the analysis queries
-python powerbi/design/art.py              # redraw the cover and page artwork
 ```
 
 The Power BI report needs Power BI Desktop on Windows (see [`powerbi/README.md`](powerbi/README.md)).
