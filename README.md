@@ -6,10 +6,12 @@ release on 17 of the biggest house labels, every house record pressed to vinyl s
 style, country and year, all from the [Discogs](https://www.discogs.com) database. The output is a Power BI report
 designed to look like a white-label test pressing.
 
+[Read the full report (PDF, 7 pages)](report/The%20Journey%20of%20House%202010-2026.pdf)
+
 ![The sleeve](output/powerbi_exports/01_sleeve.png)
 
-The project uses Python (requests, pandas, Pillow), SQL in DuckDB, pytest and Power BI (DAX measures, with the model
-and pages saved as TMDL and PBIR), plus PowerShell scripts that build and save the Power BI report.
+The project uses Python (requests, pandas), SQL in DuckDB, pytest and Power BI (DAX measures, with the model saved as
+TMDL).
 
 ## The labels
 
