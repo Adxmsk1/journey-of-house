@@ -1,7 +1,3 @@
--- artists across the brands. title_artists (one row per artist per record) is built in python by build_db.py,
--- because splitting credits like 'Walker & Royce, Rybo' needs a list of known acts first
-
--- artist x brand: when each artist first and last released on each brand, and how often
 create or replace view artist_brand as
 select
     artist,
@@ -13,7 +9,6 @@ from title_artists
 where year is not null
 group by artist, brand;
 
--- how many brands each artist has released on
 create or replace view artist_reach as
 select
     artist,
@@ -24,7 +19,6 @@ select
 from artist_brand
 group by artist;
 
--- pairs of brands and the artists they share. each pair once, alphabetically
 create or replace view brand_links as
 select
     a.brand as brand_a,
@@ -34,7 +28,6 @@ from artist_brand a
 join artist_brand b on a.artist = b.artist and a.brand < b.brand
 group by a.brand, b.brand;
 
--- where artists went next: for each artist, every move from one brand to the next brand they first appeared on
 create or replace view artist_moves as
 with ordered as (
     select artist, brand, first_year,
@@ -50,8 +43,6 @@ select
 from ordered f
 join ordered t on t.artist = f.artist and t.step = f.step + 1;
 
--- launchpads: artists whose first record on any of the 17 brands came out on this one, and how many of them later
--- turned up on another of the brands
 create or replace view brand_launchpad as
 with firsts as (
     select artist, brand,

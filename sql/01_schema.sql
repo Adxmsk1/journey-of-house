@@ -1,15 +1,8 @@
--- views on top of the raw discogs tables.
--- a "release" is one version of a record (the 12", the download, a repress). a "title" is the record itself:
--- every version shares a discogs master id, so titles are counted on the master (or the release when there's none)
-
 create or replace macro clean_name(a) as
-    -- discogs adds ' (2)' to tell same-named artists/labels apart, and '*' for an artist credited under another name
     nullif(trim(regexp_replace(regexp_replace(a, '\s*\(\d+\)', '', 'g'), '\*', '', 'g')), '');
 
 create or replace macro is_vinyl_text(f) as
     f ilike '%vinyl%' or regexp_matches(coalesce(f, ''), '\d+"') or regexp_matches(coalesce(f, ''), '(^|[ ,x])LP($|[ ,])');
-
--- ---------- the brands' catalogues ----------
 
 create or replace view brand_releases as
 select
@@ -32,7 +25,6 @@ select
 from label_releases
 group by brand, release_id;
 
--- one row per record per brand: did it come out on vinyl, digitally, both
 create or replace view brand_titles as
 select
     brand,
@@ -49,8 +41,6 @@ select
     count(*) as versions
 from brand_releases
 group by brand, coalesce(master_id, -release_id);
-
--- ---------- every vinyl record in the core house styles ----------
 
 create or replace view vinyl as
 select
@@ -71,8 +61,6 @@ select
 from vinyl_releases
 where year between 2010 and 2026;
 
--- who presses the most house vinyl, era by era. 'Not On Label' (white labels, bootlegs, unofficial edits) is kept out
--- of the label ranking and counted separately on the vinyl page
 create or replace view vinyl_labels as
 with v as (
     select label, case when year <= 2014 then '2010-14' when year <= 2019 then '2015-19' else '2020-26' end as era,
@@ -89,12 +77,6 @@ select
 from v
 group by label, era;
 
--- ---------- style counts ----------
-
--- share of each style among all the house styles' tags that year (a record tagged twice counts in both).
--- about half of house records carry only the plain 'House' tag, so share_of_substyles leaves it out and shows how the
--- specific sounds were split. 'Afro / Cosmic' is dropped: discogs search can't match the slash, and it has no afro
--- house style at all (that sound is tagged deep or tribal house)
 create or replace view style_year as
 with c as (
     select style, year, format, releases from style_counts where kind = 'style_year' and style <> 'Afro / Cosmic'
@@ -107,7 +89,6 @@ select
         as share_of_substyles
 from c;
 
--- how much of each style was pressed to vinyl, year by year
 create or replace view style_vinyl_rate as
 select a.style, a.year, a.releases as all_releases, v.releases as vinyl_releases,
        v.releases / nullif(a.releases, 0) as vinyl_rate
@@ -115,8 +96,6 @@ from style_year a
 join style_year v on v.style = a.style and v.year = a.year and v.format = 'Vinyl'
 where a.format = 'All';
 
--- where each sound lives. share = the style's slice of that country's house; index = that slice vs the slice
--- across all twelve countries (2.0 = twice as common there as across the twelve)
 create or replace view style_country as
 with c as (
     select style, country, era, releases from style_counts where kind = 'style_country'

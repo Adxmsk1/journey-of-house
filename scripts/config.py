@@ -1,4 +1,3 @@
-
 YEARS = range(2010, 2027)
 
 BRANDS = {
